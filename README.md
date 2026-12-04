@@ -3,8 +3,12 @@
 A public browser tool at **https://coolcode.ca/govdatagaps/** for following a small federal dataset watchlist. Inspect source metadata, sampled download responses and changes across immutable weekly captures. Export a filtered resource CSV or an individual evidence note for follow-up research and access-to-information requests.
 
 <!-- coolcode:guide -->
-Choose a dataset to inspect its declared update frequency, metadata dates and sampled download responses. Set an optional metadata-age threshold for your own review, then save an evidence note with source links and timestamps. The first capture is a baseline: a blocked request does not mean a missing file, and an old metadata date does not prove the underlying data is overdue.
+Start with the rows marked unclear or missing. Compare the last eight checks, then open a dated record to inspect the individual URLs or save an evidence note. Follow federal awards into Contract Patterns or access requests into ATIP Records Explorer. A failed sample alone cannot establish deletion.
 <!-- /coolcode:guide -->
+
+The board ends at the selected capture. Each dot represents one capture of that record. A fraction counts reachable links out of sampled links. The change column tracks catalogue presence, the portal timestamp, file IDs and URLs, and changes in response category for a sampled ID at the same URL. A replacement URL starts a new comparison. Full histories include earlier captures and permanent links back to each check.
+
+Add optional related tools in web/related.json by catalogue ID with a stable page slug, tool slug and link text. The offline build regenerates /records/ pages and sitemap.xml. Related tools may use separate sources and dates.
 
 ## What works
 
@@ -16,7 +20,11 @@ Choose a dataset to inspect its declared update frequency, metadata dates and sa
 
 ## Coverage and dates
 
-`config/watchlist.json` deliberately selects eight federal records: completed ATIP summaries, federal contract disclosures, Canadian sanctions, current and historical land border waits, air border waits, the CSE contracting overview and the Open Government API. This is a curated observatory, not a complete federal audit. Add a real CKAN dataset UUID and label/theme to that file to extend collection.
+`config/watchlist.json` now selects eleven federal records: completed ATIP summaries, federal contract disclosures, Canadian sanctions, current and historical land border waits, air border waits, the CSE contracting overview, the Open Government API, federal grants, positive LMIA employers and the 2025 charity package. This is a curated observatory, not a complete federal audit. Add a real CKAN dataset UUID and label/theme to that file to extend collection.
+
+Transient portal metadata failures get up to two retries. Individual download checks retain their observed response.
+
+The December 4 expansion was sampled from a separate development network. Responses can vary by network, request method and time.
 
 The first actual capture was taken on **2026-11-23 UTC**. It contains eight records and 84 resource entries, of which 16 URLs were checked. No historical changes are fabricated. The first capture returned 15 reachable responses and one inconclusive HTTP 503 response for the sanctions XML resource; this is an observed response, not evidence that the XML was deleted.
 

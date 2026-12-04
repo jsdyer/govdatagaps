@@ -120,6 +120,21 @@ def validate(snapshot):
                 raise ValueError('Invalid resource observation')
 
 
+def metadata_request(url):
+    # Retry transient portal errors only. File samples retain their first response.
+    for attempt in range(3):
+        try:
+            return request(url)
+        except HTTPError as error:
+            if error.code not in (502, 503, 504) or attempt == 2:
+                raise
+            error.close()
+        except (URLError, TimeoutError):
+            if attempt == 2:
+                raise
+        time.sleep(2 ** (attempt + 1))
+
+
 def collect(root=ROOT, check_limit=2):
     items = json.loads((root / 'config/watchlist.json').read_text())
     captured = stamp()
@@ -132,7 +147,7 @@ def collect(root=ROOT, check_limit=2):
     for item in items:
         url = BASE + urlencode({'id': item['id']})
         try:
-            with request(url) as response:
+            with metadata_request(url) as response:
                 body = response.read(MAX_BYTES + 1)
         except HTTPError as exc:
             if exc.code != 404:

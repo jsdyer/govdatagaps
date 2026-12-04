@@ -1,0 +1,3076 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-12-04T18:42:10Z",
+  "collector": "CKAN GET + bounded HTTP resource checks",
+  "resource_check_limit_per_dataset": 2,
+  "datasets": [
+    {
+      "id": "0797e893-751e-4695-8229-a5066e4fe43c",
+      "label": "Completed ATIP summaries",
+      "theme": "Access to information",
+      "state": "present",
+      "title": "Completed Access to Information Request Summaries dataset",
+      "publisher": "Treasury Board of Canada Secretariat",
+      "metadata_modified": "2026-12-03T06:51:45.340503",
+      "dataset_modified": null,
+      "frequency": "P1M",
+      "license": "Open Government Licence - Canada",
+      "source_url": "https://open.canada.ca/data/en/dataset/0797e893-751e-4695-8229-a5066e4fe43c",
+      "source_api": "https://open.canada.ca/data/en/api/3/action/package_show?id=0797e893-751e-4695-8229-a5066e4fe43c",
+      "source_sha256": "5fd18925640f98596beebb13826b42f57dff07b1999cb620750687f37c456873",
+      "resources": [
+        {
+          "id": "19383ca2-b01a-487d-88f7-e1ffbc7d39c2",
+          "name": "Completed Access to Information Request Summaries dataset",
+          "url": "https://open.canada.ca/data/dataset/0797e893-751e-4695-8229-a5066e4fe43c/resource/19383ca2-b01a-487d-88f7-e1ffbc7d39c2/download/ati-all.csv",
+          "format": "CSV",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": "2026-12-02T06:55:54.788988",
+          "created": "2016-11-24T13:30:18.115239",
+          "check": {
+            "checked_at": "2026-12-04T18:43:03Z",
+            "method": "HEAD",
+            "status": "reachable",
+            "http_status": 200,
+            "final_url": "https://opencanada.blob.core.windows.net/opengovprod/resources/19383ca2-b01a-487d-88f7-e1ffbc7d39c2/ati-all.csv?se=2026-12-04T19%3A43%3A09Z&sp=r&sv=2024-08-04&sr=b&sig=qZe5rFBU98lMKBN%2BAHWHYME20OXOJDG2LhhtUAFWJyc%3D",
+            "content_type": "text/csv",
+            "last_modified": "Fri, 04 Dec 2026 06:53:28 GMT"
+          }
+        },
+        {
+          "id": "5a1386a5-ba69-4725-8338-2f26004d7382",
+          "name": "Completed Access to Information Request Summaries dataset (Nothing to report)",
+          "url": "https://open.canada.ca/data/dataset/0797e893-751e-4695-8229-a5066e4fe43c/resource/5a1386a5-ba69-4725-8338-2f26004d7382/download/ati-nil.csv",
+          "format": "CSV",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": "2026-12-02T06:56:10.138549",
+          "created": "2016-11-24T13:30:18.115272",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "c8745108-5138-45f1-b7aa-cb16cef414c1",
+          "name": "Search Completed Access to Information Requests (English)",
+          "url": "https://open.canada.ca/en/search/ati",
+          "format": "HTML",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2017-03-20T10:20:15.304473",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "d338974f-b307-4737-88ae-c28af9178f2a",
+          "name": "Search Completed Access to Information Requests (French)",
+          "url": "https://ouvert.canada.ca/fr/search/ati",
+          "format": "HTML",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2017-03-20T10:20:15.304503",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "9803cf94-f080-46af-8a74-a1fab0c93cb9",
+          "name": "Data Dictionary",
+          "url": "https://open.canada.ca/data/recombinant-published-dictionary/ati",
+          "format": "XLSX",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2026-02-10T14:06:49.142115",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "5515c59c-130a-4979-81fd-acbb94020a8a",
+          "name": "Data Schema",
+          "url": "https://open.canada.ca/data/recombinant-published-schema/ati.json",
+          "format": "JSON",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2026-02-10T14:06:49.142111",
+          "check": {
+            "checked_at": "2026-12-04T18:43:14Z",
+            "method": "HEAD",
+            "status": "reachable",
+            "http_status": 200,
+            "final_url": "https://open.canada.ca/data/recombinant-published-schema/ati.json",
+            "content_type": "application/json",
+            "last_modified": ""
+          }
+        }
+      ],
+      "raw_file": "./data/snapshots/20261204T184210Z/0797e893-751e-4695-8229-a5066e4fe43c.json"
+    },
+    {
+      "id": "d8f85d91-7dec-4fd1-8055-483b77225d8b",
+      "label": "Federal contracts",
+      "theme": "Public spending",
+      "state": "present",
+      "title": "Proactive Publication - Contracts",
+      "publisher": "Treasury Board of Canada Secretariat",
+      "metadata_modified": "2026-12-02T09:05:49.498510",
+      "dataset_modified": null,
+      "frequency": "P3M",
+      "license": "Open Government Licence - Canada",
+      "source_url": "https://open.canada.ca/data/en/dataset/d8f85d91-7dec-4fd1-8055-483b77225d8b",
+      "source_api": "https://open.canada.ca/data/en/api/3/action/package_show?id=d8f85d91-7dec-4fd1-8055-483b77225d8b",
+      "source_sha256": "39d3a779950c3c7ab59041b2998ddf041179e24d54122418f807c232235f3816",
+      "resources": [
+        {
+          "id": "12d72e99-0ac1-4465-9f9b-943ff5b81f6c",
+          "name": "Data Visualization",
+          "url": "",
+          "format": "PBIX",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2024-03-28T13:03:22.022517",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "fac950c0-00d5-4ec1-a4d3-9cbebf98a305",
+          "name": "Contracts over $10,000",
+          "url": "https://open.canada.ca/data/dataset/d8f85d91-7dec-4fd1-8055-483b77225d8b/resource/fac950c0-00d5-4ec1-a4d3-9cbebf98a305/download/contracts.csv",
+          "format": "CSV",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": "2026-12-02T06:57:38.747784",
+          "created": "2016-12-01T12:05:20.080904",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "fa4ff6c4-e9af-4491-9d4e-2b468e415a68",
+          "name": "Proactive Publication - Contracts Nothing to Report",
+          "url": "https://open.canada.ca/data/dataset/d8f85d91-7dec-4fd1-8055-483b77225d8b/resource/fa4ff6c4-e9af-4491-9d4e-2b468e415a68/download/contracts-nil.csv",
+          "format": "CSV",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": "2026-12-02T06:58:02.122220",
+          "created": "2017-04-19T09:40:09.664069",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "2e9a82e2-bb18-4bff-a61e-59af3b429672",
+          "name": "Aggregated Total - Contracts $10K and under",
+          "url": "https://open.canada.ca/data/dataset/d8f85d91-7dec-4fd1-8055-483b77225d8b/resource/2e9a82e2-bb18-4bff-a61e-59af3b429672/download/contractsa.csv",
+          "format": "CSV",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": "2026-12-02T06:58:12.739244",
+          "created": "2018-03-07T16:00:39.376061",
+          "check": {
+            "checked_at": "2026-12-04T18:43:18Z",
+            "method": "HEAD",
+            "status": "reachable",
+            "http_status": 200,
+            "final_url": "https://opencanada.blob.core.windows.net/opengovprod/resources/2e9a82e2-bb18-4bff-a61e-59af3b429672/contractsa.csv?se=2026-12-04T19%3A43%3A22Z&sp=r&sv=2024-08-04&sr=b&sig=6Ck38B0t00BxptZ/ydCbDSOHLrTmel3H8NEGeOEgENA%3D",
+            "content_type": "text/csv",
+            "last_modified": "Fri, 04 Dec 2026 06:55:42 GMT"
+          }
+        },
+        {
+          "id": "06842a57-7aac-4244-9ea9-4c5b62c36caa",
+          "name": "Data Schema",
+          "url": "https://open.canada.ca/data/recombinant-published-schema/contracts.json",
+          "format": "JSON",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2026-02-10T14:55:25.509019",
+          "check": {
+            "checked_at": "2026-12-04T18:43:28Z",
+            "method": "HEAD",
+            "status": "reachable",
+            "http_status": 200,
+            "final_url": "https://open.canada.ca/data/recombinant-published-schema/contracts.json",
+            "content_type": "application/json",
+            "last_modified": ""
+          }
+        },
+        {
+          "id": "c5d501ef-6c62-4b3c-8bc0-57d6e653ce86",
+          "name": "Data Dictionary",
+          "url": "https://open.canada.ca/data/recombinant-published-dictionary/contracts",
+          "format": "XLSX",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2026-02-10T14:55:25.509023",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "fee9abac-15cb-4104-87b6-58f0398ca934",
+          "name": "Search Government Contracts (English)",
+          "url": "https://search.open.canada.ca/contracts",
+          "format": "HTML",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2017-02-14T14:30:21.090793",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "e4cc225d-8fb1-4963-9190-9dcbc9491365",
+          "name": "Search Government Contracts (French)",
+          "url": "https://rechercher.ouvert.canada.ca/contrats",
+          "format": "HTML",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2017-02-14T14:30:21.090826",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "9f2ef2b4-6e78-4ee4-870c-5db795f7a46d",
+          "name": "Guide to the Proactive Publication of Contracts (English)",
+          "url": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32763",
+          "format": "HTML",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2016-12-01T12:05:20.080951",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "19b384bd-def5-46ea-b409-0cc4544ad400",
+          "name": "Guide to the Proactive Publication of Contracts (French)",
+          "url": "https://www.tbs-sct.canada.ca/pol/doc-fra.aspx?id=32763",
+          "format": "HTML",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2016-12-01T12:05:20.080964",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "7f9b18ca-f627-4852-93d5-69adeb9437d6",
+          "name": "Contracts over $10,000 – Legacy Data",
+          "url": "https://open.canada.ca/data/dataset/d8f85d91-7dec-4fd1-8055-483b77225d8b/resource/7f9b18ca-f627-4852-93d5-69adeb9437d6/download/load-contracts-2020-10-01.csv",
+          "format": "CSV",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2020-10-02T16:30:53.783744",
+          "check": {
+            "status": "not_checked"
+          }
+        }
+      ],
+      "raw_file": "./data/snapshots/20261204T184210Z/d8f85d91-7dec-4fd1-8055-483b77225d8b.json"
+    },
+    {
+      "id": "ab076f2e-94b1-4039-bb3d-58002deb826d",
+      "label": "Canadian sanctions",
+      "theme": "Public accountability",
+      "state": "present",
+      "title": "Consolidated Canadian Autonomous Sanctions List",
+      "publisher": "Global Affairs Canada",
+      "metadata_modified": "2026-08-26T13:44:40.989130",
+      "dataset_modified": null,
+      "frequency": "as_needed",
+      "license": "Open Government Licence - Canada",
+      "source_url": "https://open.canada.ca/data/en/dataset/ab076f2e-94b1-4039-bb3d-58002deb826d",
+      "source_api": "https://open.canada.ca/data/en/api/3/action/package_show?id=ab076f2e-94b1-4039-bb3d-58002deb826d",
+      "source_sha256": "1f4c669af76dd33b1d96573982c46b053fd2c0c8c0f269cb4aee70285972107b",
+      "resources": [
+        {
+          "id": "347ff56b-b0e3-4574-9d55-f90ed5e6e33e",
+          "name": "Consolidated Canadian Autonomous Sanctions List",
+          "url": "http://international.gc.ca/world-monde/assets/office_docs/international_relations-relations_internationales/sanctions/sema-lmes.xml",
+          "format": "XML",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2026-08-26T13:44:40.982163",
+          "check": {
+            "checked_at": "2026-12-04T18:43:33Z",
+            "method": "HEAD",
+            "status": "inconclusive",
+            "http_status": 503,
+            "final_url": "http://international.gc.ca/world-monde/assets/office_docs/international_relations-relations_internationales/sanctions/sema-lmes.xml",
+            "detail": "HTTP 503; a point-in-time observation, not proof of deletion."
+          }
+        },
+        {
+          "id": "a8d2815e-848b-42a4-ba95-3eaffee700af",
+          "name": "Consolidated Canadian Autonomous Sanctions List - 2026-08-19",
+          "url": "https://www.international.gc.ca/world-monde/international_relations-relations_internationales/sanctions/consolidated-consolide.aspx?lang=eng",
+          "format": "HTML",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2026-08-26T13:44:40.982169",
+          "check": {
+            "checked_at": "2026-12-04T18:43:49Z",
+            "method": "HEAD",
+            "status": "reachable",
+            "http_status": 200,
+            "final_url": "https://www.international.gc.ca/world-monde/international_relations-relations_internationales/sanctions/consolidated-consolide.aspx?lang=eng",
+            "content_type": "text/html; charset=utf-8",
+            "last_modified": ""
+          }
+        },
+        {
+          "id": "a8411c5b-5a58-4096-a325-59dea3e9d161",
+          "name": "Consolidated Canadian Autonomous Sanctions List - 2026-08-19",
+          "url": "https://www.international.gc.ca/world-monde/international_relations-relations_internationales/sanctions/consolidated-consolide.aspx?lang=fra",
+          "format": "HTML",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2026-08-26T13:44:40.982171",
+          "check": {
+            "status": "not_checked"
+          }
+        }
+      ],
+      "raw_file": "./data/snapshots/20261204T184210Z/ab076f2e-94b1-4039-bb3d-58002deb826d.json"
+    },
+    {
+      "id": "d4a716f5-a2fc-4c3c-88ed-451fe05900e4",
+      "label": "Current border waits",
+      "theme": "Transportation",
+      "state": "present",
+      "title": "Current Border Wait Times",
+      "publisher": "Canada Border Services Agency",
+      "metadata_modified": "2021-12-17T20:42:09.061768",
+      "dataset_modified": null,
+      "frequency": "continual",
+      "license": "Open Government Licence - Canada",
+      "source_url": "https://open.canada.ca/data/en/dataset/d4a716f5-a2fc-4c3c-88ed-451fe05900e4",
+      "source_api": "https://open.canada.ca/data/en/api/3/action/package_show?id=d4a716f5-a2fc-4c3c-88ed-451fe05900e4",
+      "source_sha256": "ad086f43cb40dc0b745c9c3703a275ffc8aa6633843046edb3cf36a367302693",
+      "resources": [
+        {
+          "id": "5492b9e9-965f-4ace-8e7c-9c27d71296d6",
+          "name": "Dataset",
+          "url": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-fra.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2016-12-01T12:06:17.570798",
+          "check": {
+            "checked_at": "2026-12-04T18:43:53Z",
+            "method": "HEAD",
+            "status": "reachable",
+            "http_status": 200,
+            "final_url": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-fra.csv",
+            "content_type": "text/csv",
+            "last_modified": "Fri, 04 Dec 2026 18:40:01 GMT"
+          }
+        },
+        {
+          "id": "bf130ece-9f96-48fe-aa50-285fac1240e2",
+          "name": "Dataset",
+          "url": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2016-12-01T12:06:17.570835",
+          "check": {
+            "checked_at": "2026-12-04T18:43:57Z",
+            "method": "HEAD",
+            "status": "reachable",
+            "http_status": 200,
+            "final_url": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
+            "content_type": "text/csv",
+            "last_modified": "Fri, 04 Dec 2026 18:40:01 GMT"
+          }
+        }
+      ],
+      "raw_file": "./data/snapshots/20261204T184210Z/d4a716f5-a2fc-4c3c-88ed-451fe05900e4.json"
+    },
+    {
+      "id": "000fe5aa-1d77-42d1-bfe7-458c51dacfef",
+      "label": "Historical border waits",
+      "theme": "Transportation",
+      "state": "present",
+      "title": "Historical Border Wait Times – Land Mode",
+      "publisher": "Canada Border Services Agency",
+      "metadata_modified": "2025-12-18T22:31:02.377918",
+      "dataset_modified": "2025-11-27 00:00:00",
+      "frequency": "P1M",
+      "license": "Open Government Licence - Canada",
+      "source_url": "https://open.canada.ca/data/en/dataset/000fe5aa-1d77-42d1-bfe7-458c51dacfef",
+      "source_api": "https://open.canada.ca/data/en/api/3/action/package_show?id=000fe5aa-1d77-42d1-bfe7-458c51dacfef",
+      "source_sha256": "2f2650edd51f55fa29aae376629476deb16f828f8741b687035bac44f0656552",
+      "resources": [
+        {
+          "id": "3f5628d0-11c0-4dd8-a813-0185c914985b",
+          "name": "Border Wait Times 2010-2014 EN",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2010-2014-eng.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2016-12-01T13:09:18.815891",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "caab1c58-df6a-46a8-a326-55950134866e",
+          "name": "Border Wait Times 2010-2014 FR",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2010-2014-fra.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2016-12-01T13:09:18.815931",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "f7377119-3e38-4671-b0ab-dc19d19f4de6",
+          "name": "Border Wait Times 2014 Q2 EN",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2014-04-05--2014-06-30-en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2016-12-01T13:09:18.815946",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "20d0dd3a-cb70-442e-a09d-e7ef6efe477d",
+          "name": "Border Wait Times 2014 Q2 FR",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2014-04-05--2014-06-30-fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2016-12-01T13:09:18.815958",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "c54ecc25-d287-47b2-b335-b1c070fa5e4f",
+          "name": "Border Wait Times 2014 Q3 EN",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2014-07-01--2014-09-30-en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2016-12-01T13:09:18.815968",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "bf095b69-7c03-4900-a45c-546d65ec8a8c",
+          "name": "Border Wait Times 2014 Q3 FR",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2014-07-01--2014-09-30-fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2016-12-01T13:09:18.815979",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "7a24ca24-0149-45c4-875b-fec77a5e988d",
+          "name": "Border Wait Times 2014 Q4 EN",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2014-10-01--2014-12-31-en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2016-12-01T13:09:18.815989",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "a3db1a98-a4d8-47bd-9a57-6551dacce645",
+          "name": "Border Wait Times 2014 Q4 FR",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2014-10-01--2014-12-31-fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2016-12-01T13:09:18.815999",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "878da3aa-fd74-4516-a528-0de31be86035",
+          "name": "Border Wait Times 2015 Q1 EN",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2015-01-01--2015-03-31-en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2016-12-01T13:09:18.816009",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "c9f9286c-ef8f-425f-b568-396d06695f98",
+          "name": "Border Wait Times 2015 Q1 FR",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2015-01-01--2015-03-31-fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2016-12-01T13:09:18.816020",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "12c0b635-82de-42fa-8bbc-c5a5da82d4c5",
+          "name": "Border Wait Times 2015 Q2 EN",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2015-04-01--2015-06-30-en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2016-12-01T13:09:18.816030",
+          "check": {
+            "checked_at": "2026-12-04T18:44:01Z",
+            "method": "HEAD",
+            "status": "inconclusive",
+            "http_status": 503,
+            "final_url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2015-04-01--2015-06-30-en.csv",
+            "detail": "HTTP 503; a point-in-time observation, not proof of deletion."
+          }
+        },
+        {
+          "id": "4fd18d44-3665-49f3-a85e-85969cb36fe1",
+          "name": "Border Wait Times 2015 Q2 FR",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2015-04-01--2015-06-30-fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2016-12-01T13:09:18.816040",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "26cf068e-1be4-4375-8c23-f9e8a1c5582b",
+          "name": "Border Wait Times 2015 Q3 EN",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2015-07-01--2015-09-30-en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2016-12-01T13:09:18.816051",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "8113a94c-b736-4473-ade4-7dbf73bced54",
+          "name": "Border Wait Times 2015 Q3 FR",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2015-07-01--2015-09-30-fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2016-12-01T13:09:18.816061",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "ef176ac6-576c-4152-b93b-03a0d0401159",
+          "name": "Border Wait Times 2015 Q4 EN",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2015-10-01--2015-12-31-en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2016-12-01T13:09:18.816071",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "d24dc73e-de5d-4438-82af-f4e2ff456c4a",
+          "name": "Border Wait Times 2015 Q4 FR",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2015-10-01--2015-12-31-fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2016-12-01T13:09:18.816082",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "6a9075d2-6135-4c79-a908-3f1f025a5d81",
+          "name": "Border Wait Times 2016 Q1 EN",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2016-01-01--2016-03-31-en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2016-12-01T13:09:18.816092",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "ad95df30-3ec1-46d1-bad2-a0b2eec4119b",
+          "name": "Border Wait Times 2016 Q1 FR",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2016-01-01--2016-03-31-fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2016-12-01T13:09:18.816102",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "a0e18243-4b3c-4d03-9c9b-42f13997d83f",
+          "name": "Data Dictionary",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf--ref.odt",
+          "format": "TXT",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2016-12-01T13:09:18.816112",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "d1394f4c-b620-419e-a597-5d8765095f67",
+          "name": "Changelog - EN",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf--changelog.txt",
+          "format": "TXT",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2016-12-01T13:09:18.816122",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "3c688afc-d4ff-4baf-9d9f-3d94e6184342",
+          "name": "Changelog - FR",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf--journal-des-modifications.txt",
+          "format": "TXT",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2016-12-01T13:09:18.816132",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "9390bd94-9673-49b7-bc23-ecd01fd7aff5",
+          "name": "Border Wait Times 2016 Q2 EN",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2016-04-01--2016-06-30-en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2017-03-10T12:20:15.674923",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "ae2c43c4-ee10-43db-8f56-8d34ac9546eb",
+          "name": "Border Wait Times 2016 Q2 FR",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2016-04-01--2016-06-30-fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2017-03-10T12:20:15.675009",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "4eccf5e3-dd97-4cc2-b3c2-77c358fa2d5e",
+          "name": "Border Wait Times 2016 Q3 EN",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2016-07-01--2016-09-30-en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2017-03-10T12:30:15.659971",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "6c73195d-ab20-422a-86d1-b94dd84f55b2",
+          "name": "Border Wait Times 2016 Q3 FR",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2016-07-01--2016-09-30-fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2017-03-10T12:30:15.660040",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "e3bc8c3b-44dc-4557-9f73-356c68a92988",
+          "name": "Border Wait Times 2016 Q4 EN",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2016-10-01--2016-12-31-en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2017-03-10T12:30:15.660054",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "59f8ad79-6802-4aa1-85aa-3ae1b87a84bf",
+          "name": "Border Wait Times 2016 Q4 FR",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2016-10-01--2016-12-31-fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2017-03-10T12:30:15.660067",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "d2c0b17a-0586-4f0c-a675-623ddb66c23f",
+          "name": "Border Wait Times 2017 Q1 EN",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2017-01-01--2017-03-31-en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2017-09-27T16:40:14.659026",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "7e9a1fa6-8f7b-4baf-ac96-6bb09f102965",
+          "name": "Border Wait Times 2017 Q1 FR",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2017-01-01--2017-03-31-fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2017-09-27T16:40:14.659043",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "a7919924-1d40-4086-8bcc-3da4de0e7c20",
+          "name": "Border Wait Times 2017 Q2 EN",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2017-04-01--2017-06-30-en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2017-09-27T16:40:14.659051",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "baa4363a-b31c-41d0-97fd-771205470190",
+          "name": "Border Wait Times 2017 Q2 FR",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2017-04-01--2017-06-30-fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2017-09-27T16:40:14.659056",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "36e25d2d-4039-44e2-9028-102f0301a9e3",
+          "name": "Border Wait Times 2017 Q3 EN",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2017-07-01--2017-09-30-en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2018-07-15T19:40:30.880833",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "a7c03a05-9c8a-43f3-8d83-4a64ba25f519",
+          "name": "Border Wait Times 2017 Q3 FR",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2017-07-01--2017-09-30-fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2018-07-15T19:40:30.880841",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "27af2142-c036-481a-97b6-5f87c943ddbf",
+          "name": "Border Wait Times 2017 Q4 EN",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2017-10-01--2017-12-31-en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2018-07-15T19:40:30.880844",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "1229db5b-b5bd-4819-8a6d-148a84e48f6b",
+          "name": "Border Wait Times 2017 Q4 FR",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2017-10-01--2017-12-31-fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2018-07-15T19:40:30.880847",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "d0895f7e-6c38-46a0-be90-d902c7398b9f",
+          "name": "Border Wait Times 2018 Q1 EN",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2018-01-01--2018-03-31-en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2018-07-20T18:11:16.805424",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "5d1024a4-a17e-40f2-8ab0-997f4e710953",
+          "name": "Border Wait Times 2018 Q1 FR",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2018-01-01--2018-03-31-fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2018-07-20T18:11:20.270778",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "03f422d1-3e2e-46d7-80f8-e07dfb480d62",
+          "name": "Border Wait Times 2018 Q2 EN",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2018-04-01--2018-06-30-en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2019-07-17T22:52:25.350678",
+          "check": {
+            "checked_at": "2026-12-04T18:44:06Z",
+            "method": "HEAD",
+            "status": "reachable",
+            "http_status": 200,
+            "final_url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2018-04-01--2018-06-30-en.csv",
+            "content_type": "text/csv",
+            "last_modified": "Mon, 15 Jul 2019 15:55:14 GMT"
+          }
+        },
+        {
+          "id": "9ed9a37f-7634-44c8-a4d8-5e9e96afae70",
+          "name": "Border Wait Times 2018 Q2 FR",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2018-04-01--2018-06-30-fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2019-07-17T22:52:25.350687",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "72bb3c68-6af1-4776-aafa-7b4b56b0368d",
+          "name": "Border Wait Times 2018 Q3 EN",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2018-07-01--2018-09-30-en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2019-07-17T22:52:25.350690",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "615c0389-8649-4176-b16e-c06e45890b92",
+          "name": "Border Wait Times 2018 Q3 FR",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2018-07-01--2018-09-30-fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2019-07-17T22:52:25.350693",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "7cca69d8-7052-468f-a277-09d6591244db",
+          "name": "Border Wait Times 2018 Q4 EN",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2018-10-01--2018-12-31-en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2019-07-17T22:52:25.350695",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "8b6bcf5a-57e1-4d9c-9c16-accc6e378724",
+          "name": "Border Wait Times 2018 Q4 FR",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2018-10-01--2018-12-31-fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2019-07-17T22:52:25.350698",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "c41fbf6b-d9d3-45ae-aca9-435d3684c8ca",
+          "name": "Border Wait Times 2019 Q1 EN",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2019-01-01--2019-03-31-en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2019-07-17T22:52:25.350701",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "8b5083aa-2b3b-48c5-80f4-8ba27baeb3bb",
+          "name": "Border Wait Times 2019 Q1 FR",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2019-01-01--2019-03-31-fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2019-07-17T22:52:25.350703",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "e2fc1969-3e9d-4e9d-8b71-ed52b58474cd",
+          "name": "Border Wait Times 2019 Q2 EN",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2019-04-01--2019-06-30-en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2019-07-31T01:04:54.776515",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "f749b561-56b8-4cef-ab75-36233d5228b2",
+          "name": "Border Wait Times 2019 Q2 FR",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2019-04-01--2019-06-30-fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2019-07-31T01:04:54.776523",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "32e1a1eb-2ccd-48bd-a4a1-2a68db094126",
+          "name": "Border Wait Times 2019 Q3 EN",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2019-07-01--2019-09-30-en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2020-03-25T18:44:25.109091",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "179e1f44-c9eb-427b-a893-7e9db147b30f",
+          "name": "Border Wait Times 2019 Q3 FR",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2019-07-01--2019-09-30-fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2020-03-25T18:44:25.109097",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "274c529c-17b7-48d4-b816-20bf303de867",
+          "name": "Border Wait Times 2019 Q4 EN",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2019-10-01--2019-12-31-en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2020-03-30T15:00:37.590285",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "0ae1f633-82cb-42a7-8365-25f161dbf1d0",
+          "name": "Border Wait Times 2019 Q4 FR",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2019-10-01--2019-12-31-fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2020-03-30T15:00:37.590292",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "fd22f9a1-1597-4961-9954-e189f0bfb45c",
+          "name": "Border Wait Times 2020 Q1 FR",
+          "url": "https://www.cbsa-asfc.gc.ca/data/bwt-taf-2020-01-01--2020-03-31-fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2020-04-14T15:50:46.581197",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "2b5853e4-41b4-4858-86dd-38012e30d5b8",
+          "name": "Historical Border Wait Times - 2019-04-01 to 2025-10-31",
+          "url": "https://open.canada.ca/data/dataset/000fe5aa-1d77-42d1-bfe7-458c51dacfef/resource/2b5853e4-41b4-4858-86dd-38012e30d5b8/download/land-bwt-opengov-en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2025-12-16T22:29:29.301561",
+          "created": "2024-07-04T12:30:32.454921",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "c38762fc-3185-4cc7-9669-89ae2f9b5069",
+          "name": "Historical Border Wait Time - 2019-04-01 to 2025-10-31",
+          "url": "https://open.canada.ca/data/dataset/000fe5aa-1d77-42d1-bfe7-458c51dacfef/resource/c38762fc-3185-4cc7-9669-89ae2f9b5069/download/land-bwt-opengov-fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2025-12-16T22:30:20.226159",
+          "created": "2024-07-04T12:50:30.956402",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "795f643b-022f-4470-979f-47e07c846af3",
+          "name": "Data Dictionary",
+          "url": "https://open.canada.ca/data/dataset/000fe5aa-1d77-42d1-bfe7-458c51dacfef/resource/795f643b-022f-4470-979f-47e07c846af3/download/data-dictionary-dictionnaire-des-donnees.txt",
+          "format": "TXT",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": "2024-07-10T18:27:26.248637",
+          "created": "2024-07-04T16:40:34.428674",
+          "check": {
+            "status": "not_checked"
+          }
+        }
+      ],
+      "raw_file": "./data/snapshots/20261204T184210Z/000fe5aa-1d77-42d1-bfe7-458c51dacfef.json"
+    },
+    {
+      "id": "fe8020ad-51a1-4752-a509-b011a48411a8",
+      "label": "Air border waits",
+      "theme": "Transportation",
+      "state": "present",
+      "title": "Border Wait Times – Air Mode",
+      "publisher": "Canada Border Services Agency",
+      "metadata_modified": "2026-02-02T21:02:54.679509",
+      "dataset_modified": "2025-11-27 00:00:00",
+      "frequency": "P1M",
+      "license": "Open Government Licence - Canada",
+      "source_url": "https://open.canada.ca/data/en/dataset/fe8020ad-51a1-4752-a509-b011a48411a8",
+      "source_api": "https://open.canada.ca/data/en/api/3/action/package_show?id=fe8020ad-51a1-4752-a509-b011a48411a8",
+      "source_sha256": "634072d1d09f2808c1fa25a4643454e6f59e48ac00b3617d32d5c71d56f4b27c",
+      "resources": [
+        {
+          "id": "7d4d8f73-1c3a-4102-b043-ec156029fef7",
+          "name": "Border Wait Times – Air Mode",
+          "url": "https://open.canada.ca/data/dataset/fe8020ad-51a1-4752-a509-b011a48411a8/resource/7d4d8f73-1c3a-4102-b043-ec156029fef7/download/air-bwt-opengov-en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2025-12-16T22:25:34.533039",
+          "created": "2024-05-09T16:03:22.543402",
+          "check": {
+            "checked_at": "2026-12-04T18:44:10Z",
+            "method": "HEAD",
+            "status": "reachable",
+            "http_status": 200,
+            "final_url": "https://opencanada.blob.core.windows.net/opengovprod/resources/7d4d8f73-1c3a-4102-b043-ec156029fef7/air-bwt-opengov-en.csv?se=2026-12-04T19%3A44%3A13Z&sp=r&sv=2024-08-04&sr=b&sig=62HIPRyEItm4GEzo5LDKYK1aFQQOwGCZg6Exm/OtTVQ%3D",
+            "content_type": "text/csv",
+            "last_modified": "Tue, 16 Dec 2025 22:25:34 GMT"
+          }
+        },
+        {
+          "id": "83ca4f53-8722-4a75-a1aa-9be3ac0ee7a3",
+          "name": "Data dictionary",
+          "url": "https://open.canada.ca/data/dataset/fe8020ad-51a1-4752-a509-b011a48411a8/resource/83ca4f53-8722-4a75-a1aa-9be3ac0ee7a3/download/air-bwt-data-dictionary-enfr.txt",
+          "format": "TXT",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": "2024-05-14T19:33:57.318443",
+          "created": "2024-05-09T16:03:22.543408",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "8a440173-b06f-45b0-9aa5-7b549dd4adda",
+          "name": "Border Wait Times – Air Mode",
+          "url": "https://open.canada.ca/data/dataset/fe8020ad-51a1-4752-a509-b011a48411a8/resource/8a440173-b06f-45b0-9aa5-7b549dd4adda/download/air-bwt-opengov-fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2025-12-16T22:26:05.202729",
+          "created": "2024-05-14T13:55:01.639423",
+          "check": {
+            "checked_at": "2026-12-04T18:44:18Z",
+            "method": "HEAD",
+            "status": "reachable",
+            "http_status": 200,
+            "final_url": "https://opencanada.blob.core.windows.net/opengovprod/resources/8a440173-b06f-45b0-9aa5-7b549dd4adda/air-bwt-opengov-fr.csv?se=2026-12-04T19%3A44%3A24Z&sp=r&sv=2024-08-04&sr=b&sig=t7rjv3qyLoRXlUgrVUmuHQhGuvkgpjn8JfGYFhRy6xg%3D",
+            "content_type": "text/csv",
+            "last_modified": "Tue, 16 Dec 2025 22:26:05 GMT"
+          }
+        }
+      ],
+      "raw_file": "./data/snapshots/20261204T184210Z/fe8020ad-51a1-4752-a509-b011a48411a8.json"
+    },
+    {
+      "id": "74ca048c-0ac9-4400-8e6c-82dee15f469f",
+      "label": "Contracting overview",
+      "theme": "Public spending",
+      "state": "present",
+      "title": "Contracting overview",
+      "publisher": "Communications Security Establishment Canada",
+      "metadata_modified": "2024-12-09T18:16:01.569011",
+      "dataset_modified": "2023-10-16 00:00:00",
+      "frequency": "P1Y",
+      "license": "Open Government Licence - Canada",
+      "source_url": "https://open.canada.ca/data/en/dataset/74ca048c-0ac9-4400-8e6c-82dee15f469f",
+      "source_api": "https://open.canada.ca/data/en/api/3/action/package_show?id=74ca048c-0ac9-4400-8e6c-82dee15f469f",
+      "source_sha256": "a64cf2cf3ebeff10f11add5dcfc19c999294ac03089da7b5078e71b45873db61",
+      "resources": [
+        {
+          "id": "e368f7f9-7b76-40db-94e9-39e23c1e8319",
+          "name": "CSV EN",
+          "url": "https://open.canada.ca/data/dataset/74ca048c-0ac9-4400-8e6c-82dee15f469f/resource/e368f7f9-7b76-40db-94e9-39e23c1e8319/download/contracts-dataset-english.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2023-10-16T15:50:41.856919",
+          "created": "2022-10-04T17:58:39.002409",
+          "check": {
+            "checked_at": "2026-12-04T18:44:27Z",
+            "method": "HEAD",
+            "status": "reachable",
+            "http_status": 200,
+            "final_url": "https://opencanada.blob.core.windows.net/opengovprod/resources/e368f7f9-7b76-40db-94e9-39e23c1e8319/contracts-dataset-english.csv?se=2026-12-04T19%3A44%3A31Z&sp=r&sv=2024-08-04&sr=b&sig=bG1iCiraSLpMPDAcdFIK1Dq3YSFekuEIloaTnA4FwyY%3D",
+            "content_type": "text/csv",
+            "last_modified": "Mon, 16 Oct 2023 15:50:42 GMT"
+          }
+        },
+        {
+          "id": "25f0208f-016d-4d38-8331-1d4593367e19",
+          "name": "CSV FR",
+          "url": "https://open.canada.ca/data/dataset/74ca048c-0ac9-4400-8e6c-82dee15f469f/resource/25f0208f-016d-4d38-8331-1d4593367e19/download/contracts-dataset-french.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2023-10-16T15:52:38.620904",
+          "created": "2022-10-04T17:58:39.002419",
+          "check": {
+            "checked_at": "2026-12-04T18:44:35Z",
+            "method": "HEAD",
+            "status": "reachable",
+            "http_status": 200,
+            "final_url": "https://opencanada.blob.core.windows.net/opengovprod/resources/25f0208f-016d-4d38-8331-1d4593367e19/contracts-dataset-french.csv?se=2026-12-04T19%3A44%3A40Z&sp=r&sv=2024-08-04&sr=b&sig=95ugj1ZKbKOBGdzbL/QZhnyxyiKyH4GBGGVVuzkdUl4%3D",
+            "content_type": "text/csv",
+            "last_modified": "Mon, 16 Oct 2023 15:52:38 GMT"
+          }
+        }
+      ],
+      "raw_file": "./data/snapshots/20261204T184210Z/74ca048c-0ac9-4400-8e6c-82dee15f469f.json"
+    },
+    {
+      "id": "2d90548d-50ef-4802-91f8-c59c5cf68251",
+      "label": "Open Government API",
+      "theme": "Government infrastructure",
+      "state": "present",
+      "title": "Open Government API",
+      "publisher": "Treasury Board of Canada Secretariat",
+      "metadata_modified": "2024-11-20T21:31:57.143016",
+      "dataset_modified": null,
+      "frequency": "as_needed",
+      "license": "Open Government Licence - Canada",
+      "source_url": "https://open.canada.ca/data/en/dataset/2d90548d-50ef-4802-91f8-c59c5cf68251",
+      "source_api": "https://open.canada.ca/data/en/api/3/action/package_show?id=2d90548d-50ef-4802-91f8-c59c5cf68251",
+      "source_sha256": "2743e6da261db49cceaa27ba40381f34eaa5cf1d35f48450e345ae755564796b",
+      "resources": [
+        {
+          "id": "36830ed0-cd83-4fea-b2ae-15890116c68e",
+          "name": "OpenAPI Specification",
+          "url": "https://open.canada.ca/data/dataset/2d90548d-50ef-4802-91f8-c59c5cf68251/resource/36830ed0-cd83-4fea-b2ae-15890116c68e/download/openapi-en.json",
+          "format": "JSON",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2023-09-06T18:37:50.734449",
+          "created": "2023-09-06T19:11:54.017448",
+          "check": {
+            "checked_at": "2026-12-04T18:44:44Z",
+            "method": "HEAD",
+            "status": "reachable",
+            "http_status": 200,
+            "final_url": "https://opencanada.blob.core.windows.net/opengovprod/resources/36830ed0-cd83-4fea-b2ae-15890116c68e/openapi-en.json?se=2026-12-04T19%3A44%3A48Z&sp=r&sv=2024-08-04&sr=b&sig=XfAs0UoVajCE2maE671tx86nvXnHx/%2BRyBeUVXoSMHo%3D",
+            "content_type": "application/json",
+            "last_modified": "Wed, 06 Sep 2023 18:37:51 GMT"
+          }
+        },
+        {
+          "id": "3df30287-74a6-4887-967f-7f210abb7b93",
+          "name": "OpenAPI Specification",
+          "url": "https://open.canada.ca/data/dataset/2d90548d-50ef-4802-91f8-c59c5cf68251/resource/3df30287-74a6-4887-967f-7f210abb7b93/download/openapi-fr.json",
+          "format": "JSON",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2023-09-06T18:50:09.479372",
+          "created": "2023-09-06T19:11:54.017454",
+          "check": {
+            "checked_at": "2026-12-04T18:44:53Z",
+            "method": "HEAD",
+            "status": "reachable",
+            "http_status": 200,
+            "final_url": "https://opencanada.blob.core.windows.net/opengovprod/resources/3df30287-74a6-4887-967f-7f210abb7b93/openapi-fr.json?se=2026-12-04T19%3A44%3A57Z&sp=r&sv=2024-08-04&sr=b&sig=y1c4qiWAGWSQ4aXJGTVpk/GAjqp%2BFkWidtP/D9xbfUU%3D",
+            "content_type": "application/json",
+            "last_modified": "Wed, 06 Sep 2023 18:50:09 GMT"
+          }
+        }
+      ],
+      "raw_file": "./data/snapshots/20261204T184210Z/2d90548d-50ef-4802-91f8-c59c5cf68251.json"
+    },
+    {
+      "id": "432527ab-7aac-45b5-81d6-7597107a7013",
+      "label": "Federal grants and contributions",
+      "theme": "Public spending",
+      "state": "present",
+      "title": "Proactive Disclosure - Grants and Contributions",
+      "publisher": "Treasury Board of Canada Secretariat",
+      "metadata_modified": "2026-12-02T09:05:44.199340",
+      "dataset_modified": null,
+      "frequency": "P3M",
+      "license": "Open Government Licence - Canada",
+      "source_url": "https://open.canada.ca/data/en/dataset/432527ab-7aac-45b5-81d6-7597107a7013",
+      "source_api": "https://open.canada.ca/data/en/api/3/action/package_show?id=432527ab-7aac-45b5-81d6-7597107a7013",
+      "source_sha256": "b86727ac48cbdcf97bdae46d41161a824a19c68de848f2edaf437aec10047dc9",
+      "resources": [
+        {
+          "id": "d9fee653-1090-444d-9854-b0b44d90a7c7",
+          "name": "Data Schema",
+          "url": "https://open.canada.ca/data/recombinant-published-schema/grants.json",
+          "format": "JSON",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2019-08-06T15:00:22.928674",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "87f0a925-216a-477d-b229-eada095f7b55",
+          "name": "Data Dictionary",
+          "url": "https://open.canada.ca/data/recombinant-published-dictionary/grants",
+          "format": "XLSX",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2019-08-06T15:00:22.928667",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "ea968ebb-72a7-45c7-9666-fbac36fb5893",
+          "name": "Search Government Grants and Contributions (English)",
+          "url": "https://search.open.canada.ca/grants",
+          "format": "HTML",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2017-02-20T15:30:45.414256",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "7ad8fb26-e2e8-40f7-94a4-b1ab86feddc3",
+          "name": "Search Government Grants and Contributions (French)",
+          "url": "https://rechercher.ouvert.canada.ca/subventions",
+          "format": "HTML",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2017-02-20T15:30:45.414269",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "4e4db232-f5e8-43c7-b8b2-439eb7d55475",
+          "name": "Proactive Disclosure - Grants and Contributions Nothing to Report",
+          "url": "https://open.canada.ca/data/dataset/432527ab-7aac-45b5-81d6-7597107a7013/resource/4e4db232-f5e8-43c7-b8b2-439eb7d55475/download/grants-nil.csv",
+          "format": "CSV",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": "2026-12-02T06:59:32.045288",
+          "created": "2017-04-19T09:50:10.158312",
+          "check": {
+            "checked_at": "2026-12-04T18:45:01Z",
+            "method": "HEAD",
+            "status": "reachable",
+            "http_status": 200,
+            "final_url": "https://opencanada.blob.core.windows.net/opengovprod/resources/4e4db232-f5e8-43c7-b8b2-439eb7d55475/grants-nil.csv?se=2026-12-04T19%3A45%3A04Z&sp=r&sv=2024-08-04&sr=b&sig=yjc83RWEWLBgFyTlutWPaom0tVi13/%2BO80%2BL1JCxqDY%3D",
+            "content_type": "text/csv",
+            "last_modified": "Fri, 04 Dec 2026 06:57:06 GMT"
+          }
+        },
+        {
+          "id": "1d15a62f-5656-49ad-8c88-f40ce689d831",
+          "name": "Proactive Disclosure - Grants and Contributions",
+          "url": "https://open.canada.ca/data/dataset/432527ab-7aac-45b5-81d6-7597107a7013/resource/1d15a62f-5656-49ad-8c88-f40ce689d831/download/grants.csv",
+          "format": "CSV",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": "2026-12-02T06:58:45.043644",
+          "created": "2017-02-20T15:30:45.414189",
+          "check": {
+            "checked_at": "2026-12-04T18:45:08Z",
+            "method": "HEAD",
+            "status": "reachable",
+            "http_status": 200,
+            "final_url": "https://opencanada.blob.core.windows.net/opengovprod/resources/1d15a62f-5656-49ad-8c88-f40ce689d831/grants.csv?se=2026-12-04T19%3A45%3A12Z&sp=r&sv=2024-08-04&sr=b&sig=TOuttDwwFcGLooD/nw6STHueNBMhulLipuKjA6Mi8U8%3D",
+            "content_type": "text/csv",
+            "last_modified": "Fri, 04 Dec 2026 06:56:56 GMT"
+          }
+        }
+      ],
+      "raw_file": "./data/snapshots/20261204T184210Z/432527ab-7aac-45b5-81d6-7597107a7013.json"
+    },
+    {
+      "id": "90fed587-1364-4f33-a9ee-208181dc0b97",
+      "label": "Positive LMIA employers",
+      "theme": "Employment",
+      "state": "present",
+      "title": "Temporary Foreign Worker Program (TFWP): Positive Labour Market Impact Assessment (LMIA) Employers List",
+      "publisher": "Employment and Social Development Canada",
+      "metadata_modified": "2026-10-30T18:32:34.606191",
+      "dataset_modified": "2026-10-30 00:00:00",
+      "frequency": "P3M",
+      "license": "Open Government Licence - Canada",
+      "source_url": "https://open.canada.ca/data/en/dataset/90fed587-1364-4f33-a9ee-208181dc0b97",
+      "source_api": "https://open.canada.ca/data/en/api/3/action/package_show?id=90fed587-1364-4f33-a9ee-208181dc0b97",
+      "source_sha256": "aee937fc73a0da091e4ed4d19e5b8a194b7eaa7c122ce2bd83844ab9f4e0aa01",
+      "resources": [
+        {
+          "id": "bd5dab03-02dc-4542-8e01-c04dca9a0337",
+          "name": "2014-Employers who have requested a Labour Market Impact Assessment (LMIA) and were issued a positive LMIA between June 20 and December 31, 2014 inclusively, by business location",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/bd5dab03-02dc-4542-8e01-c04dca9a0337/download/positive_employers_en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2022-02-10T22:41:03.377530",
+          "created": "2016-10-21T11:30:18.759972",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "7dee6510-9b98-4512-bfbd-f475f214cee6",
+          "name": "2014-Employers who have requested a Labour Market Impact Assessment (LMIA) and were issued a positive LMIA between June 20 and December 31, 2014 inclusively, by business location",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/7dee6510-9b98-4512-bfbd-f475f214cee6/download/positive_employers_fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2022-02-10T22:41:06.806257",
+          "created": "2016-10-21T11:30:18.760058",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "5b9c1873-dc36-456d-a308-2819d4e25309",
+          "name": "2015-Employers who were issued a positive Labour Market Impact Assessment (LMIA) in 2015, by business location",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/5b9c1873-dc36-456d-a308-2819d4e25309/download/2015_positive_employers_en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2022-02-10T22:41:09.943715",
+          "created": "2016-10-21T14:40:15.957034",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "c3611a4c-e1f0-47e8-8354-760df6340e83",
+          "name": "2015-Employers who were issued a positive Labour Market Impact Assessment (LMIA) in 2015, by business location",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/c3611a4c-e1f0-47e8-8354-760df6340e83/download/2015_positive_employers_fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2022-02-10T22:41:12.934565",
+          "created": "2016-10-21T14:40:15.957120",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "68a48c73-39a1-4049-a7ae-044f9c6c87b3",
+          "name": "2016-Employers who were issued a positive Labour Market Impact Assessment (LMIA) in 2016, by National Occupational Classification (NOC) 2011 and business location ",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/68a48c73-39a1-4049-a7ae-044f9c6c87b3/download/2016_positive_employer_en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2022-02-10T22:41:16.283946",
+          "created": "2017-08-04T10:10:11.552004",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "b08b86d0-0aa6-43cf-a99e-20f4eb3046d4",
+          "name": "2016-Employers who were issued a positive Labour Market Impact Assessment (LMIA) in 2016, by National Occupational Classification (NOC) 2011 and business location ",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/b08b86d0-0aa6-43cf-a99e-20f4eb3046d4/download/2016_positive_employer_fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2022-02-10T22:41:19.572722",
+          "created": "2017-08-04T10:10:11.552029",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "b0f8c373-9141-49b9-bba7-54afcd9835fc",
+          "name": "2017Q1Q2-Employers who were issued a positive Labour Market Impact Assessment (LMIA) in 2017 (January –June), by stream, National Occupational Classification (NOC) 2011 and business location",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/b0f8c373-9141-49b9-bba7-54afcd9835fc/download/2017q1q2_positive_en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2022-02-10T22:41:22.566951",
+          "created": "2017-11-10T15:30:13.469110",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "7c428f2a-c0af-4ef4-a262-20c5b70f343f",
+          "name": "2017Q1Q2-Employers who were issued a positive Labour Market Impact Assessment (LMIA) in 2017 (January –June), by stream, National Occupational Classification (NOC) 2011 and business location",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/7c428f2a-c0af-4ef4-a262-20c5b70f343f/download/2017q1q2_positive_fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2022-02-10T22:41:25.685964",
+          "created": "2017-11-10T15:40:14.030618",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "f9352594-c095-4c63-b6b5-d88c2dc564de",
+          "name": "2017Q3-Employers who were issued a positive Labour Market Impact Assessment (LMIA) in 2017 (July-September), by stream,  National Occupational Classification (NOC) 2011 and business location",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/f9352594-c095-4c63-b6b5-d88c2dc564de/download/2017q3_positive_employer_stream_en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2022-02-10T22:41:28.472952",
+          "created": "2018-01-23T21:50:11.459739",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "c243fc2f-1e03-4f2c-ae33-908d7af7fc59",
+          "name": "2017Q3-Employers who were issued a positive Labour Market Impact Assessment (LMIA) in 2017 (July-September), by stream, National Occupational Classification (NOC) 2011 and business location",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/c243fc2f-1e03-4f2c-ae33-908d7af7fc59/download/2017q3_positive_employer_stream_fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2022-02-10T22:41:31.266562",
+          "created": "2018-01-23T21:50:11.459754",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "6caf0a3d-2d12-4f87-8029-77213921da50",
+          "name": "2018Q1-Employers who were issued a positive Labour Market Impact Assessment (LMIA) in 2018 (January-March), by stream, National Occupations Classification(NOC)2011 and business location",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/6caf0a3d-2d12-4f87-8029-77213921da50/download/2018q1_positive_employer_en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2022-02-10T22:41:34.003547",
+          "created": "2018-09-27T19:51:59.249833",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "5ec7422c-823e-4a1e-a24d-185fe988c85d",
+          "name": "2018Q1-Employers who were issued a positive Labour Market Impact Assessment (LMIA) in 2018 (January-March), by stream, National Occupational Classification (NOC) 2011 and business location",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/5ec7422c-823e-4a1e-a24d-185fe988c85d/download/2018q1_positive_employer_fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2022-02-10T22:41:36.753006",
+          "created": "2018-09-27T20:12:07.435085",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "76559be2-7106-4f46-ab89-cbbe218d7a7c",
+          "name": "2018Q2-Employers who were issued a positive Labour Market Impact Assessment (LMIA) in 2018 (April-June), by stream, National Occupational Classification (NOC) 2011 and business location",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/76559be2-7106-4f46-ab89-cbbe218d7a7c/download/2018q2_positive_employer_en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2022-02-10T22:41:39.597524",
+          "created": "2018-09-27T20:12:07.435092",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "96f856e3-c837-40a0-b7ff-c27bbb3d88d6",
+          "name": "2018Q2-Employers who were issued a positive Labour Market Impact Assessment (LMIA) in 2018 (April-June), by stream, National Occupational Classification (NOC) 2011 and business location",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/96f856e3-c837-40a0-b7ff-c27bbb3d88d6/download/2018q2_positive_employer_fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2022-02-10T22:41:42.544975",
+          "created": "2018-09-27T20:12:07.435095",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "90a8f6af-18d8-47ed-a874-f1f5b12f23a3",
+          "name": "2017Q4-Employers who were issued a positive Labour Market Impact Assessment (LMIA) in 2017 (October-December), by stream, National Occupational Classification (NOC) 2011 and business location",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/90a8f6af-18d8-47ed-a874-f1f5b12f23a3/download/2017q4_positive_employer_en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2022-02-10T22:41:45.325782",
+          "created": "2018-10-26T16:10:28.049453",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "d6ee4f01-2407-4741-8f29-f00d5437b1cd",
+          "name": "2017Q4-Employers who were issued a positive Labour Market Impact Assessment (LMIA) in 2017 (October-December), by stream, National Occupational Classification (NOC) 2011 and business location",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/d6ee4f01-2407-4741-8f29-f00d5437b1cd/download/2017q4_positive_employer_fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2022-02-10T22:41:48.020693",
+          "created": "2018-10-26T16:10:28.049459",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "6a450855-2a4c-4b00-993b-cc72325f5e3a",
+          "name": "2018Q3-Employers who were issued a positive Labour Market Impact Assessment (LMIA) in 2018 (July-September), by stream, National Occupational Classification (NOC) 2011 and business location ",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/6a450855-2a4c-4b00-993b-cc72325f5e3a/download/2018q3_positive_en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2022-02-10T22:41:50.782421",
+          "created": "2019-01-31T21:50:36.730033",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "497f0c44-ddec-47b3-ab52-e8a03a199815",
+          "name": "2018Q3-Employers who were issued a positive Labour Market Impact Assessment (LMIA) in 2018 (July-September), by stream, National Occupational Classification (NOC) 2011 and business location",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/497f0c44-ddec-47b3-ab52-e8a03a199815/download/2018q3_positive_fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2022-02-10T22:41:54.785880",
+          "created": "2019-01-31T22:00:39.637988",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "dc22140f-8b1b-49c3-a700-63f741ae491e",
+          "name": "2018Q4-Employers who were issued a positive Labour Market Impact Assessment (LMIA) by stream,National Occupational Classification (NOC) 2011 and business location in 2018 (October-December)",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/dc22140f-8b1b-49c3-a700-63f741ae491e/download/2018q4_positive_en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2022-02-10T22:41:57.469997",
+          "created": "2019-03-13T16:00:37.059169",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "a844fe54-d018-4b30-b8bf-e4e54f88ce2b",
+          "name": "2018Q4-Employers who were issued a positive Labour Market Impact Assessment (LMIA) by stream, National Occupational Classification (NOC) 2011 and business location in 2018 (October-December)",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/a844fe54-d018-4b30-b8bf-e4e54f88ce2b/download/2018q4_positive_fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2022-02-10T22:42:00.172824",
+          "created": "2019-03-13T18:10:37.944428",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "6fb9a0c8-57d2-4e86-a0f6-4c4b97c32e46",
+          "name": "2019Q1-Employers who were issued a positive Labour Market Impact Assessment (LMIA) by stream, National Occupational Classification (NOC) 2011 and business location in 2019 (January-March)",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/6fb9a0c8-57d2-4e86-a0f6-4c4b97c32e46/download/tfwp_2019q1_employer_positive_en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2022-02-10T22:42:02.908000",
+          "created": "2019-11-12T21:21:10.211108",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "d6cf9f7f-2668-444b-8ddc-12b8d51bf8b0",
+          "name": "2019Q1-Employers who were issued a positive Labour Market Impact Assessment (LMIA) by stream, National Occupational Classification (NOC) 2011 and business location in 2019 (January-March)",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/d6cf9f7f-2668-444b-8ddc-12b8d51bf8b0/download/tfwp_2019q1_employer_positive_fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2022-02-10T22:42:05.772610",
+          "created": "2019-11-12T21:21:10.211117",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "d32f33b5-08ce-4ca7-a0b7-1072cd964ff8",
+          "name": "2019Q2-Employers who were issued a positive Labour Market Impact Assessment (LMIA) by stream, National Occupational Classification (NOC) 2011 and business location in 2019 (April-June)",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/d32f33b5-08ce-4ca7-a0b7-1072cd964ff8/download/tfwp_2019q2_employer_positive_en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2022-02-10T22:42:08.631308",
+          "created": "2019-11-12T21:21:10.211121",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "79bf0a6c-4c28-4173-86cf-829a6d34a8d8",
+          "name": "2019Q2-Employers who were issued a positive Labour Market Impact Assessment (LMIA) by stream, National Occupational Classification (NOC) 2011 and business location in 2019 (April-June)",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/79bf0a6c-4c28-4173-86cf-829a6d34a8d8/download/tfwp_2019q2_employer_positive_fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2022-02-10T22:42:11.752250",
+          "created": "2019-11-12T21:31:12.149890",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "263eeeed-18ee-4a3d-a3e7-9c7e971793fd",
+          "name": "2019Q3-Employers who were issued a positive Labour Market Impact Assessment (LMIA) by stream, National Occupational Classification (NOC) 2011 and business location in 2019 (July-September)",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/263eeeed-18ee-4a3d-a3e7-9c7e971793fd/download/tfwp_2019q3_positive_en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2022-02-10T22:42:14.797111",
+          "created": "2019-12-20T20:23:05.651399",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "4d6256f1-893d-4c8f-bc57-a8c7be137ea9",
+          "name": "2019Q3-Employers who were issued a positive Labour Market Impact Assessment (LMIA) by stream, National Occupational Classification (NOC) 2011 and business location in 2019 (July-September)",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/4d6256f1-893d-4c8f-bc57-a8c7be137ea9/download/tfwp_2019q3_positive_fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2022-02-10T22:42:17.862121",
+          "created": "2019-12-20T20:23:05.651405",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "3a5efac6-6332-47a2-b729-733af38705a8",
+          "name": "2019Q4-Employers who were issued a positive Labour Market Impact Assessment (LMIA) by stream, National Occupational Classification (NOC) 2011 and business location in 2019 (October-December)",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/3a5efac6-6332-47a2-b729-733af38705a8/download/tfwp_2019q4_positive_en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2022-02-10T22:42:20.900162",
+          "created": "2020-02-27T17:11:40.658576",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "84f46f99-b6f8-4323-8314-82c0c701826a",
+          "name": "2019Q4-Employers who were issued a positive Labour Market Impact Assessment (LMIA) by stream, National Occupational Classification (NOC) 2011 and business location in 2019 (October-December) ",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/84f46f99-b6f8-4323-8314-82c0c701826a/download/tfwp_2019q4_positive_fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2022-02-10T22:42:24.125136",
+          "created": "2020-02-27T17:21:39.162894",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "00d8e64f-a6d9-4cee-b6a7-bf232e8f7d10",
+          "name": "2020Q1-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, January to March 2020",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/00d8e64f-a6d9-4cee-b6a7-bf232e8f7d10/download/tfwp_2020q1_positive_en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2022-02-10T22:42:27.252603",
+          "created": "2020-05-29T20:41:02.995267",
+          "check": {
+            "checked_at": "2026-12-04T18:45:16Z",
+            "method": "HEAD",
+            "status": "reachable",
+            "http_status": 200,
+            "final_url": "https://opencanada.blob.core.windows.net/opengovprod/resources/00d8e64f-a6d9-4cee-b6a7-bf232e8f7d10/tfwp_2020q1_positive_en.csv?se=2026-12-04T19%3A45%3A20Z&sp=r&sv=2024-08-04&sr=b&sig=%2BLNlzGOooMBJB5fQ4Vmc3O63V8LbV9rzCiLBvbnqofY%3D",
+            "content_type": "text/csv",
+            "last_modified": "Mon, 21 Aug 2023 21:19:52 GMT"
+          }
+        },
+        {
+          "id": "e6f0ec54-26ec-49f9-af39-0c00df43fffa",
+          "name": "2020Q1-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, January to March 2020",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/e6f0ec54-26ec-49f9-af39-0c00df43fffa/download/tfwp_2020q1_positive_fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2022-02-10T22:42:30.354307",
+          "created": "2020-05-29T21:31:00.799626",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "cfd54dfb-cc07-4699-912d-6f2ca7239fd9",
+          "name": "2020Q2-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, April to June 2020",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/cfd54dfb-cc07-4699-912d-6f2ca7239fd9/download/useb-dgcetfw-tetdip-piddiviaionline-publicationemployer-list2020-employer-list2020q22020q2csv202.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2022-04-27T19:24:10.514567",
+          "created": "2020-09-24T15:30:15.176160",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "91aa1211-b0f2-4756-81f0-be02838fd30b",
+          "name": "2020Q2-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, April to June 2020",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/91aa1211-b0f2-4756-81f0-be02838fd30b/download/useb-dgcetfw-tetdip-piddiviaionline-publicationemployer-list2020-employer-list2020q22020q2csv202.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2022-04-27T19:25:25.869371",
+          "created": "2020-09-24T15:30:15.176167",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "d7f10890-cfd4-4b15-baa7-d40bad38343b",
+          "name": "2020Q3-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, July to September 2020",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/d7f10890-cfd4-4b15-baa7-d40bad38343b/download/tfwp_2020q3_positive_en.csv",
+          "format": "CSV",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2022-02-10T22:42:38.418327",
+          "created": "2020-12-03T20:41:37.263986",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "9955e390-ee4d-4f7d-a1ce-c6377820e852",
+          "name": "2020Q3-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, July to September 2020",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/9955e390-ee4d-4f7d-a1ce-c6377820e852/download/tfwp_2020q3_positive_fr.csv",
+          "format": "CSV",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2022-02-10T22:42:41.688836",
+          "created": "2020-12-03T20:41:37.263992",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "c7a9aa48-fa8c-48cc-a535-d2e64bd96b37",
+          "name": "2020Q4-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, October to December 2020",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/c7a9aa48-fa8c-48cc-a535-d2e64bd96b37/download/useb-dgcetfw-tetdip-piddiviaionline-publicationemployer-list2020-employer-list2020q4tfwp_2020q4.xlsx",
+          "format": "XLSX",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2022-04-27T19:27:35.649299",
+          "created": "2021-03-18T18:12:02.646127",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "949c64fb-0302-4fc2-a0e6-843dd686b650",
+          "name": "2020Q4-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, October to December 2020",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/949c64fb-0302-4fc2-a0e6-843dd686b650/download/useb-dgcetfw-tetdip-piddiviaionline-publicationemployer-list2020-employer-list2020q4tfwp_2020q4.xlsx",
+          "format": "XLSX",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2022-04-27T19:28:55.613699",
+          "created": "2021-03-18T18:12:02.646134",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "9c690222-fc92-4849-bd55-9bf4085d3dac",
+          "name": "2021Q1-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, January to March 2021",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/9c690222-fc92-4849-bd55-9bf4085d3dac/download/useb-dgcetfw-tetdip-piddiviaionline-publicationemployer-list2021-employer-listq1-2021tfwp_2021q.xlsx",
+          "format": "XLSX",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2022-04-27T19:33:47.038320",
+          "created": "2021-06-17T18:20:50.377278",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "296a2d75-f93c-4c88-892e-e2b03a3b2ad9",
+          "name": "2021Q1-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, January to March 2021",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/296a2d75-f93c-4c88-892e-e2b03a3b2ad9/download/useb-dgcetfw-tetdip-piddiviaionline-publicationemployer-list2021-employer-listq1-2021tfwp_2021q.xlsx",
+          "format": "XLSX",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2022-04-27T19:34:50.822097",
+          "created": "2021-06-17T18:30:49.268985",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "55209ff8-a9cd-466e-85f3-72a0a31a5e9b",
+          "name": "2021Q2-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, April to June 2021",
+          "url": "https://www.esdc.gc.ca/ouvert-open/bca-seb/imt-lmi/TFWP_2021Q2_Positive_EN.xlsx",
+          "format": "XLSX",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2021-09-03T20:54:53.675849",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "2ee2e540-7142-4e7a-b061-72f9cd80868c",
+          "name": "2021Q2-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, April to June 2021",
+          "url": "https://www.esdc.gc.ca/ouvert-open/bca-seb/imt-lmi/TFWP_2021Q2_Positive_FR.xlsx",
+          "format": "XLSX",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2021-09-03T20:54:53.675857",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "cbb38578-9116-44f4-9976-124c1031e201",
+          "name": "2021Q3-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, July to September 2021",
+          "url": "https://www.esdc.gc.ca/ouvert-open/bca-seb/ae-ei/TFWP_2021Q3_Positive_EN.xlsx",
+          "format": "XLSX",
+          "language": [
+            "en"
+          ],
+          "last_modified": null,
+          "created": "2021-12-10T20:31:51.823936",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "45cd91b7-9b9e-442a-a276-bcc58161bbb5",
+          "name": "2021Q3-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, July to September 2021",
+          "url": "https://www.esdc.gc.ca/ouvert-open/bca-seb/ae-ei/TFWP_2021Q3_Positive_FR.xlsx",
+          "format": "XLSX",
+          "language": [
+            "fr"
+          ],
+          "last_modified": null,
+          "created": "2021-12-10T20:41:52.737451",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "84b1e3f0-7160-4dbf-9093-3ad8616dd28a",
+          "name": "2021Q4-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, October to December 2021",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/84b1e3f0-7160-4dbf-9093-3ad8616dd28a/download/useb-dgcetfw-tetdip-piddiviaionline-publicationemployer-list2021-employer-list2021q4finaltfwp_2.xlsx",
+          "format": "XLSX",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2022-04-25T20:25:47.338114",
+          "created": "2022-04-21T21:19:05.338364",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "5976b588-052d-48f9-964f-74f1f230bdb5",
+          "name": "2021Q4-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, October to December 2021",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/5976b588-052d-48f9-964f-74f1f230bdb5/download/useb-dgcetfw-tetdip-piddiviaionline-publicationemployer-list2021-employer-list2021q4finaltfwp_2.xlsx",
+          "format": "XLSX",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2022-04-25T20:21:15.969669",
+          "created": "2022-04-21T21:31:53.713955",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "8da7aa91-8df9-469e-9120-87ddf12c9944",
+          "name": "2022Q1-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, January to March 2022",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/8da7aa91-8df9-469e-9120-87ddf12c9944/download/tfwp_2022q1_positive_en.xlsx",
+          "format": "XLSX",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2022-08-08T14:47:02.590466",
+          "created": "2022-08-05T18:15:52.530397",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "42f1c045-a7f0-4f60-8c80-1999320d6834",
+          "name": "2022Q1-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, January to March 2022",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/42f1c045-a7f0-4f60-8c80-1999320d6834/download/tfwp_2022q1_positive_fr.xlsx",
+          "format": "XLSX",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2022-08-05T17:59:53.786434",
+          "created": "2022-08-05T18:15:52.530406",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "dd627095-614a-45df-a7ef-df0a4a46a812",
+          "name": "2022Q2-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, April to June 2022",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/dd627095-614a-45df-a7ef-df0a4a46a812/download/tfwp_2022q2_positive_en.xlsx",
+          "format": "XLSX",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2022-10-17T21:09:42.071198",
+          "created": "2022-10-19T18:12:00.961829",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "d93b17b3-4c84-45d0-8d4a-b44a54f733e6",
+          "name": "2022Q2-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, April to June 2022",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/d93b17b3-4c84-45d0-8d4a-b44a54f733e6/download/tfwp_2022q2_positive_fr.xlsx",
+          "format": "XLSX",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2022-10-19T17:17:33.997839",
+          "created": "2022-10-19T18:12:00.961838",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "b369ae20-0c7e-4d10-93ca-07c86c91e6fe",
+          "name": "2022Q3-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, July to September 2022",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/b369ae20-0c7e-4d10-93ca-07c86c91e6fe/download/tfwp_2022q3_positive_en.xlsx",
+          "format": "XLSX",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2023-01-06T20:53:27.743518",
+          "created": "2022-12-23T18:40:46.027574",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "6f3c3824-e3b9-4beb-bfdd-388d0e8d6137",
+          "name": "2022Q3-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, July to September 2022",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/6f3c3824-e3b9-4beb-bfdd-388d0e8d6137/download/tfwp_2022q3_positive_fr.xlsx",
+          "format": "XLSX",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2023-01-06T20:55:24.696504",
+          "created": "2022-12-23T18:40:57.342308",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "cff0477d-8ab1-4252-b56a-2cd96b057049",
+          "name": "2022Q4-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, October to December 2022",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/cff0477d-8ab1-4252-b56a-2cd96b057049/download/tfwp_2022q4_pos_en.xlsx",
+          "format": "XLSX",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2023-03-21T13:40:55.926767",
+          "created": "2023-03-21T13:50:34.380927",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "cdf977cd-3dc1-45ee-a66e-b73e3c7fd85b",
+          "name": "2022Q4-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, October to December 2022",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/cdf977cd-3dc1-45ee-a66e-b73e3c7fd85b/download/tfwp_2022q4_pos_fr.xlsx",
+          "format": "XLSX",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2023-03-21T13:44:02.331535",
+          "created": "2023-03-21T13:50:34.380935",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "65794992-cce4-4103-a1f6-ec6e3d249e90",
+          "name": "2023Q1-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, January to March 2023",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/65794992-cce4-4103-a1f6-ec6e3d249e90/download/tfwp_2023q1_pos_en.xlsx",
+          "format": "XLS",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2023-06-21T15:34:29.118140",
+          "created": "2023-06-22T17:21:43.344305",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "f8cf236d-542e-4dcd-af25-5de4f94f9504",
+          "name": "2023Q1-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, January to March 2023",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/f8cf236d-542e-4dcd-af25-5de4f94f9504/download/tfwp_2023q1_pos_fr.xlsx",
+          "format": "XLS",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2023-06-21T15:39:46.344190",
+          "created": "2023-06-22T17:21:43.344315",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "aed9328a-1b42-48bd-a096-75ef06eba025",
+          "name": "2023Q2-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, April to June 2023",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/aed9328a-1b42-48bd-a096-75ef06eba025/download/tfwp_2023q2_pos_en.xlsx",
+          "format": "XLS",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2023-09-14T05:48:19.838581",
+          "created": "2023-09-15T18:02:01.782831",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "79c798e4-418e-4ad4-94cd-1a3c08cd449f",
+          "name": "2023Q2-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, April to June 2023",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/79c798e4-418e-4ad4-94cd-1a3c08cd449f/download/tfwp_2023q2_pos_fr.xlsx",
+          "format": "XLS",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2023-09-14T05:50:38.194696",
+          "created": "2023-09-15T18:02:01.782840",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "d48a4d9a-fffa-4c02-81c9-93332c52f2df",
+          "name": "2023Q3-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, July to September 2023",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/d48a4d9a-fffa-4c02-81c9-93332c52f2df/download/tfwp_2023q3_pos_en.xlsx",
+          "format": "XLS",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2023-12-11T21:19:13.146022",
+          "created": "2023-12-12T14:11:09.758037",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "7a4fbe09-eef3-4ada-9c36-e8da83be8c68",
+          "name": "2023Q3-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, July to September 2023",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/7a4fbe09-eef3-4ada-9c36-e8da83be8c68/download/tfwp_2023q3_pos_fr.xlsx",
+          "format": "XLS",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2023-12-11T21:21:32.472435",
+          "created": "2023-12-12T14:11:09.758045",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "df234bc8-2dcc-42da-8484-69f9a1b15eae",
+          "name": "2023Q4-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, October to December 2023",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/df234bc8-2dcc-42da-8484-69f9a1b15eae/download/tfwp_2023q4_pos_fr.xlsx",
+          "format": "XLSX",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2024-04-17T21:13:25.558884",
+          "created": "2024-04-18T14:32:34.071159",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "aa0a56e3-244e-4958-8f60-82e5b478bebe",
+          "name": "2023Q4-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, October to December 2023",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/aa0a56e3-244e-4958-8f60-82e5b478bebe/download/tfwp_2023q4_pos_en.xlsx",
+          "format": "XLSX",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2024-04-17T21:21:08.406133",
+          "created": "2024-04-18T14:32:34.071170",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "049928ce-0e7f-480b-9983-f5fa46f612ae",
+          "name": "2024Q1-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, January to March 2024",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/049928ce-0e7f-480b-9983-f5fa46f612ae/download/tfwp_2024q1_pos_en.xlsx",
+          "format": "XLSX",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2024-06-20T16:39:27.992270",
+          "created": "2024-06-20T19:30:34.043721",
+          "check": {
+            "checked_at": "2026-12-04T18:45:24Z",
+            "method": "HEAD",
+            "status": "reachable",
+            "http_status": 200,
+            "final_url": "https://opencanada.blob.core.windows.net/opengovprod/resources/049928ce-0e7f-480b-9983-f5fa46f612ae/tfwp_2024q1_pos_en.xlsx?se=2026-12-04T19%3A45%3A28Z&sp=r&sv=2024-08-04&sr=b&sig=gESXwxXkz8VfYAhwIrU74C%2BoWUr0dZujNva9QGvX1Pw%3D",
+            "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "last_modified": "Thu, 20 Jun 2024 16:39:28 GMT"
+          }
+        },
+        {
+          "id": "418fb224-5ab1-4496-9331-a06387c40fb1",
+          "name": "2024Q1-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2011 and Business Location, January to March 2024",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/418fb224-5ab1-4496-9331-a06387c40fb1/download/tfwp_2024q1_pos_fr.xlsx",
+          "format": "XLSX",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2024-06-20T16:40:47.111705",
+          "created": "2024-06-20T19:30:34.043726",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "56aba012-5b4a-4628-8398-b0d433a6d08f",
+          "name": "2024Q2-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2021 and Business Location, April to June 2024",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/56aba012-5b4a-4628-8398-b0d433a6d08f/download/tfwp_2024q2_pos_en.xlsx",
+          "format": "XLSX",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2024-10-24T19:54:58.924789",
+          "created": "2024-10-24T20:30:38.016991",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "9515e0e5-76aa-4d1e-ba06-f3ec6c21f40b",
+          "name": "2024Q2-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2021 and Business Location, April to June 2024",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/9515e0e5-76aa-4d1e-ba06-f3ec6c21f40b/download/tfwp_2024q2_pos_fr.xlsx",
+          "format": "XLSX",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2024-10-24T19:57:00.295502",
+          "created": "2024-10-24T20:30:38.016997",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "78fc6fae-db4f-46c5-b3de-0a9cd7795c6b",
+          "name": "2024Q3-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2021 and Business Location, July to September 2024",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/78fc6fae-db4f-46c5-b3de-0a9cd7795c6b/download/tfwp_2024q3_pos_en.xlsx",
+          "format": "XLSX",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2024-12-20T17:47:05.602682",
+          "created": "2024-12-20T19:00:35.290580",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "b1f2116f-af62-4ead-80e6-e5a455c9c886",
+          "name": "2024Q3-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2021 and Business Location, July to September 2024",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/b1f2116f-af62-4ead-80e6-e5a455c9c886/download/tfwp_2024q3_pos_fr.xlsx",
+          "format": "XLSX",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2024-12-20T17:48:31.618137",
+          "created": "2024-12-20T19:00:35.290584",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "36d1f9d3-9906-4079-8741-c55bf539de3b",
+          "name": "2024Q4-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2021 and Business Location, October to December 2024",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/36d1f9d3-9906-4079-8741-c55bf539de3b/download/tfwp_2024q4_pos_en.xlsx",
+          "format": "XLSX",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2025-03-18T19:24:42.554849",
+          "created": "2025-03-18T19:31:03.010431",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "651a5203-0ede-4d35-862e-e9f75ab35c4a",
+          "name": "2024Q4-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2021 and Business Location, October to December 2024",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/651a5203-0ede-4d35-862e-e9f75ab35c4a/download/tfwp_2024q4_pos_fr.xlsx",
+          "format": "XLSX",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2025-03-18T19:28:00.062818",
+          "created": "2025-03-18T19:31:03.010436",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "f995383c-800e-46dd-92fa-a06ec7a9a706",
+          "name": "2025Q1-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2021 and Business Location, January to March 2025",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/f995383c-800e-46dd-92fa-a06ec7a9a706/download/tfwp_2025q1_pos_en.xlsx",
+          "format": "XLSX",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2025-06-19T17:27:45.376347",
+          "created": "2025-06-19T18:41:18.857765",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "d6f229d4-bce4-4a20-ae81-ac99292e70f5",
+          "name": "2025Q1-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2021 and Business Location, January to March 2025",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/d6f229d4-bce4-4a20-ae81-ac99292e70f5/download/tfwp_2025q1_pos_fr.xlsx",
+          "format": "XLSX",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2025-06-19T17:28:52.678810",
+          "created": "2025-06-19T18:41:18.857770",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "fbfda891-5327-4e01-927e-0e0dd580d304",
+          "name": "2025Q2-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2021 and Business Location, April to June 2025",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/fbfda891-5327-4e01-927e-0e0dd580d304/download/tfwp_2025q2_pos_en.xlsx",
+          "format": "XLSX",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2025-10-23T15:50:27.245365",
+          "created": "2025-10-23T18:51:08.623476",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "28b9a549-2b64-4c40-8abe-e2ef3d29daa1",
+          "name": "2025Q2-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2021 and Business Location, April to June 2025",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/28b9a549-2b64-4c40-8abe-e2ef3d29daa1/download/tfwp_2025q2_pos_fr.xlsx",
+          "format": "XLSX",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2025-10-23T15:51:33.402403",
+          "created": "2025-10-23T18:51:08.623481",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "3b7a821b-becc-4d96-9e39-0c2849f90c50",
+          "name": "2025Q3-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2021 and Business Location, July to September 2025",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/3b7a821b-becc-4d96-9e39-0c2849f90c50/download/tfwp_2025q3_pos_en.xlsx",
+          "format": "XLSX",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2026-01-07T16:49:28.705409",
+          "created": "2026-01-07T20:51:25.821212",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "dc061c7d-5d56-450d-8060-4bfc0ed6f0b3",
+          "name": "2025Q3-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2021 and Business Location, July to September 2025",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/dc061c7d-5d56-450d-8060-4bfc0ed6f0b3/download/tfwp_2025q3_pos_fr.xlsx",
+          "format": "XLSX",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2026-01-07T16:51:25.270116",
+          "created": "2026-01-07T20:51:25.821216",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "06512c1b-d4a7-413f-bc1e-fc38de9f9aca",
+          "name": "2025Q4-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2021 and Business Location, October to December 2025",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/06512c1b-d4a7-413f-bc1e-fc38de9f9aca/download/tfwp_2025q4_pos_en.xlsx",
+          "format": "XLSX",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2026-03-16T13:31:44.388831",
+          "created": "2026-03-16T14:51:09.408264",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "3a28dd68-e061-46f4-824f-053ad292ad89",
+          "name": "2025Q4-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2021 and Business Location, October to December 2025",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/3a28dd68-e061-46f4-824f-053ad292ad89/download/tfwp_2025q4_pos_fr.xlsx",
+          "format": "XLSX",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2026-03-16T09:50:51.749662",
+          "created": "2026-03-16T14:51:09.408269",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "4ee7a4e0-ffc3-47af-94e7-30929d1eeb67",
+          "name": "2026Q1-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2021 and Business Location, January to March 2026",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/4ee7a4e0-ffc3-47af-94e7-30929d1eeb67/download/tfwp_2026q1_pos_en.xlsx",
+          "format": "XLSX",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2026-07-21T21:11:40.257881",
+          "created": "2026-07-22T13:31:33.405583",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "8c205edb-9a82-468e-9aa4-b82266cbaad6",
+          "name": "2026Q1-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2021 and Business Location, January to March 2026",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/8c205edb-9a82-468e-9aa4-b82266cbaad6/download/tfwp_2026q1_pos_fr.xlsx",
+          "format": "XLSX",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2026-07-21T21:12:30.577625",
+          "created": "2026-07-22T13:31:33.405588",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "2b94f80d-fa27-4d2e-9b90-6f67fe69bf50",
+          "name": "2026Q2-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2021 and Business Location, April to June 2026",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/2b94f80d-fa27-4d2e-9b90-6f67fe69bf50/download/tfwp_2026q2_pos_en.xlsx",
+          "format": "XLSX",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2026-10-30T14:09:46.933913",
+          "created": "2026-10-30T14:11:53.362432",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "31a8090a-05ab-496e-bea8-f68d0a0042c6",
+          "name": "2026Q2-Employers Who Were Issued a Positive Labour Market Impact Assessment (LMIA) by Program Stream, National Occupational Classification (NOC) 2021 and Business Location, April to June 2026",
+          "url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/31a8090a-05ab-496e-bea8-f68d0a0042c6/download/tfwp_2026q2_pos_fr.xlsx",
+          "format": "XLSX",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2026-10-30T14:14:14.012313",
+          "created": "2026-10-30T18:32:34.635831",
+          "check": {
+            "status": "not_checked"
+          }
+        }
+      ],
+      "raw_file": "./data/snapshots/20261204T184210Z/90fed587-1364-4f33-a9ee-208181dc0b97.json"
+    },
+    {
+      "id": "4b60228a-2b78-45d3-8e05-f7150b8fe8d8",
+      "label": "Charity returns for 2025",
+      "theme": "Charities",
+      "state": "present",
+      "title": "2025 List of charities",
+      "publisher": "Canada Revenue Agency",
+      "metadata_modified": "2026-12-03T12:52:28.260734",
+      "dataset_modified": null,
+      "frequency": "P1Y",
+      "license": "Open Government Licence - Canada",
+      "source_url": "https://open.canada.ca/data/en/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8",
+      "source_api": "https://open.canada.ca/data/en/api/3/action/package_show?id=4b60228a-2b78-45d3-8e05-f7150b8fe8d8",
+      "source_sha256": "4e3442f396f743443a1727adba209206b810bb374b60a64531a33a81121ceb38",
+      "resources": [
+        {
+          "id": "f02a27ca-0abc-4af5-8b29-86e726896076",
+          "name": "Codes Lists",
+          "url": "https://open.canada.ca/data/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8/resource/f02a27ca-0abc-4af5-8b29-86e726896076/download/codes_en.pdf",
+          "format": "PDF",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2026-11-12T19:31:35.529855",
+          "created": "2026-11-16T14:44:30.818015",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "8e378feb-7a24-4cce-8c5f-1d7c16174367",
+          "name": "Codes Lists",
+          "url": "https://open.canada.ca/data/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8/resource/8e378feb-7a24-4cce-8c5f-1d7c16174367/download/codes_fr.pdf",
+          "format": "PDF",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2026-11-12T19:32:52.737000",
+          "created": "2026-11-16T14:44:30.818021",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "5c37b152-9381-4a8c-a475-fc8a60c6512b",
+          "name": "List of charities data dictionary",
+          "url": "https://open.canada.ca/data/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8/resource/5c37b152-9381-4a8c-a475-fc8a60c6512b/download/open-data-data-dictionary-v2.0_eng.pdf",
+          "format": "PDF",
+          "language": [
+            "en"
+          ],
+          "last_modified": "2026-11-12T19:33:43.870595",
+          "created": "2026-11-16T14:44:30.818022",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "265d7e3d-664f-4ffb-ad4d-1040959be1de",
+          "name": "List of charities data dictionary",
+          "url": "https://open.canada.ca/data/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8/resource/265d7e3d-664f-4ffb-ad4d-1040959be1de/download/open-data-data-dictionary_v2.0_fre.pdf",
+          "format": "PDF",
+          "language": [
+            "fr"
+          ],
+          "last_modified": "2026-11-12T19:34:47.915010",
+          "created": "2026-11-16T14:44:30.818024",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "1fa71f67-c32f-48df-86a7-fdc925af17e7",
+          "name": "Charities Businesses Directors/Officers",
+          "url": "https://open.canada.ca/data/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8/resource/1fa71f67-c32f-48df-86a7-fdc925af17e7/download/directors_2025_updated.csv",
+          "format": "CSV",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": "2026-11-12T17:04:40.006750",
+          "created": "2026-11-16T14:44:30.818025",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "2d9b22e2-3e6b-46cf-860d-eca8ce8075f0",
+          "name": "Financial data",
+          "url": "https://open.canada.ca/data/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8/resource/2d9b22e2-3e6b-46cf-860d-eca8ce8075f0/download/financial_d_and_schedule_6_2025_updated.csv",
+          "format": "CSV",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": "2026-11-12T17:08:14.868324",
+          "created": "2026-11-16T14:44:30.818026",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "70b30f41-af45-41cb-a9e8-d9668d216a8b",
+          "name": "General information ",
+          "url": "https://open.canada.ca/data/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8/resource/70b30f41-af45-41cb-a9e8-d9668d216a8b/download/financial_section_a_b_and_c_2025_updated.csv",
+          "format": "CSV",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": "2026-11-12T18:14:10.082858",
+          "created": "2026-11-16T14:44:30.818028",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "1c9fc27b-1d1c-4c48-81ef-f2a5b341694b",
+          "name": "Identification",
+          "url": "https://open.canada.ca/data/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8/resource/1c9fc27b-1d1c-4c48-81ef-f2a5b341694b/download/ident_2025_updated.csv",
+          "format": "CSV",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": "2026-11-12T18:15:14.941427",
+          "created": "2026-11-16T14:44:30.818029",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "1b22c29e-2756-4cee-81ff-bec9b110fbb8",
+          "name": "Charitable Programs",
+          "url": "https://open.canada.ca/data/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8/resource/1b22c29e-2756-4cee-81ff-bec9b110fbb8/download/new_ongoing_programs_2025_updated.csv",
+          "format": "CSV",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": "2026-11-12T18:16:08.434541",
+          "created": "2026-11-16T14:44:30.818030",
+          "check": {
+            "checked_at": "2026-12-04T18:45:32Z",
+            "method": "HEAD",
+            "status": "reachable",
+            "http_status": 200,
+            "final_url": "https://opencanada.blob.core.windows.net/opengovprod/resources/1b22c29e-2756-4cee-81ff-bec9b110fbb8/new_ongoing_programs_2025_updated.csv?se=2026-12-04T19%3A45%3A37Z&sp=r&sv=2024-08-04&sr=b&sig=aevnvQ9fwpy2VBVXthhqR7ICJ4Yt6k0Mal2kqVDvJ2o%3D",
+            "content_type": "text/csv",
+            "last_modified": "Thu, 12 Nov 2026 18:16:09 GMT"
+          }
+        },
+        {
+          "id": "fd06a816-7f7e-4904-9d99-5a77d1877ac6",
+          "name": "Non-Qualified donees",
+          "url": "https://open.canada.ca/data/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8/resource/fd06a816-7f7e-4904-9d99-5a77d1877ac6/download/non_qualified_donees_2025_updated.csv",
+          "format": "CSV",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": "2026-11-12T18:19:23.255051",
+          "created": "2026-11-16T14:44:30.818031",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "083ccf7f-88b8-4852-a35c-ba91a1ae7bda",
+          "name": "Qualified donees",
+          "url": "https://open.canada.ca/data/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8/resource/083ccf7f-88b8-4852-a35c-ba91a1ae7bda/download/qualified_donees_2025_updated.csv",
+          "format": "CSV",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": "2026-11-12T18:20:55.804425",
+          "created": "2026-11-16T14:44:30.818032",
+          "check": {
+            "checked_at": "2026-12-04T18:45:40Z",
+            "method": "HEAD",
+            "status": "reachable",
+            "http_status": 200,
+            "final_url": "https://opencanada.blob.core.windows.net/opengovprod/resources/083ccf7f-88b8-4852-a35c-ba91a1ae7bda/qualified_donees_2025_updated.csv?se=2026-12-04T19%3A45%3A44Z&sp=r&sv=2024-08-04&sr=b&sig=xkbEsiSr76uLht60eAraSDo8LUN2a2TziplZ/ND/5cA%3D",
+            "content_type": "text/csv",
+            "last_modified": "Thu, 12 Nov 2026 18:20:56 GMT"
+          }
+        },
+        {
+          "id": "4d24a0a8-667f-40ef-9495-8f4a9f6be461",
+          "name": "Private/Public Foundations",
+          "url": "https://open.canada.ca/data/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8/resource/4d24a0a8-667f-40ef-9495-8f4a9f6be461/download/schedule_1_foundations_2025_updated.csv",
+          "format": "CSV",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": "2026-11-12T18:36:15.287703",
+          "created": "2026-11-16T14:44:30.818034",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "4c891823-d036-4609-893f-e0e4db92c871",
+          "name": "Activities outside Canada – Countries where program was carried",
+          "url": "https://open.canada.ca/data/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8/resource/4c891823-d036-4609-893f-e0e4db92c871/download/schedule_2_countries_2025_updated.csv",
+          "format": "CSV",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": "2026-11-12T18:38:46.143874",
+          "created": "2026-11-16T14:44:30.818035",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "6c61c900-230b-4219-9ccf-c47e8a6a662b",
+          "name": "Activities outside Canada – Details on financial",
+          "url": "https://open.canada.ca/data/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8/resource/6c61c900-230b-4219-9ccf-c47e8a6a662b/download/schedule_2_details_2025_updated.csv",
+          "format": "CSV",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": "2026-11-12T18:41:17.560045",
+          "created": "2026-11-16T14:44:30.818036",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "b835d56a-9c00-4de8-84c2-4970533eac3b",
+          "name": "Activities outside Canada - Exported goods",
+          "url": "https://open.canada.ca/data/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8/resource/b835d56a-9c00-4de8-84c2-4970533eac3b/download/schedule_2_goods_2025_updated.csv",
+          "format": "CSV",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": "2026-11-12T18:43:44.956836",
+          "created": "2026-11-16T14:44:30.818037",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "4a4cd6fd-d5b7-4621-a3aa-9045cd687692",
+          "name": "Activities outside Canada - Financial resources used",
+          "url": "https://open.canada.ca/data/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8/resource/4a4cd6fd-d5b7-4621-a3aa-9045cd687692/download/schedule_2_resources_2025_updated.csv",
+          "format": "CSV",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": "2026-12-02T17:18:22.559499",
+          "created": "2026-12-03T12:52:28.348430",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "78899a2b-e6e4-4c93-8bf4-8eea88798c07",
+          "name": "Compensation",
+          "url": "https://open.canada.ca/data/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8/resource/78899a2b-e6e4-4c93-8bf4-8eea88798c07/download/schedule_3_compensation_2025_updated.csv",
+          "format": "CSV",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": "2026-11-12T18:46:09.762703",
+          "created": "2026-11-16T14:44:30.818039",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "7ac324f1-5840-402d-9701-fb71059a0884",
+          "name": "Non-cash gifts (gifts in kind) received",
+          "url": "https://open.canada.ca/data/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8/resource/7ac324f1-5840-402d-9701-fb71059a0884/download/schedule_5_gifts_in_kind_2025_updated.csv",
+          "format": "CSV",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": "2026-11-12T18:47:34.792444",
+          "created": "2026-11-16T14:44:30.818040",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "4f480173-c6a7-4d57-bf46-9396e542b9d6",
+          "name": "Political Activities / Public Policy and Development Activities – Description",
+          "url": "https://open.canada.ca/data/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8/resource/4f480173-c6a7-4d57-bf46-9396e542b9d6/download/schedule_7_pa_description_2025_updated.csv",
+          "format": "CSV",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": "2026-11-12T18:48:51.095566",
+          "created": "2026-11-16T14:44:30.818041",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "308ab4b1-0dbd-4ac2-89c5-7405ad24c260",
+          "name": "Political Activities – Funding",
+          "url": "https://open.canada.ca/data/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8/resource/308ab4b1-0dbd-4ac2-89c5-7405ad24c260/download/schedule_7_pa_funding_from_outside_ca_2025_updated.csv",
+          "format": "CSV",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": "2026-11-12T19:07:45.575374",
+          "created": "2026-11-16T14:44:30.818042",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "275af48e-ca95-43fd-ad0f-b2537283678f",
+          "name": "Political Activities – Resources",
+          "url": "https://open.canada.ca/data/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8/resource/275af48e-ca95-43fd-ad0f-b2537283678f/download/schedule_7_pa_resources_2025_updated.csv",
+          "format": "CSV",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": "2026-11-12T19:09:22.466171",
+          "created": "2026-11-16T14:44:30.818044",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "1e079ab4-59b2-4cd0-8af6-3531b36f0fbd",
+          "name": "Disbursement Quota",
+          "url": "https://open.canada.ca/data/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8/resource/1e079ab4-59b2-4cd0-8af6-3531b36f0fbd/download/schedule_8_dq_2025_updated.csv",
+          "format": "CSV",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": "2026-11-12T19:10:41.474500",
+          "created": "2026-11-16T14:44:30.818045",
+          "check": {
+            "status": "not_checked"
+          }
+        },
+        {
+          "id": "ec603624-4a93-4ffa-9300-d0a81ab4ecbf",
+          "name": "Charity Contact Web Addresses",
+          "url": "https://open.canada.ca/data/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8/resource/ec603624-4a93-4ffa-9300-d0a81ab4ecbf/download/weburl_2025_updated.csv",
+          "format": "CSV",
+          "language": [
+            "en",
+            "fr"
+          ],
+          "last_modified": "2026-11-12T19:11:59.487370",
+          "created": "2026-11-16T14:44:30.818046",
+          "check": {
+            "status": "not_checked"
+          }
+        }
+      ],
+      "raw_file": "./data/snapshots/20261204T184210Z/4b60228a-2b78-45d3-8e05-f7150b8fe8d8.json"
+    }
+  ]
+}

@@ -6,14 +6,14 @@ export function ageDays(modified,asOf){if(!modified)return null;const n=Date.par
 export function resourceCounts(row){return (row.resources||[]).reduce((a,r)=>{const s=r.check?.status||'not_checked';a[s]=(a[s]||0)+1;return a;},{});}
 export function needsReview(row,asOf,threshold=0){const c=resourceCounts(row);return row.state==='not_found'||Boolean(c.unavailable)||(threshold>0 && ageDays(row.metadata_modified,asOf)>threshold);}
 export function changes(previous,current){
- if(!previous)return [{kind:'baseline',text:'First observation. No earlier capture exists for comparison.'}];
+ if(!previous)return [{kind:'baseline',text:'First observation or no matching record in the preceding capture.'}];
  if(previous.state==='present'&&current.state==='not_found')return [{kind:'missing',text:'CKAN returned an explicit Not Found response for this previously observed record. This does not establish why it is unavailable.'}];
  if(previous.state==='not_found'&&current.state==='present')return [{kind:'returned',text:'Record is available again in the catalogue.'}];
  if(current.state!=='present')return [];
  const out=[];
  for(const [key,label] of [['title','Title'],['publisher','Publisher'],['metadata_modified','Portal metadata timestamp'],['dataset_modified','Publisher modification date'],['frequency','Declared update frequency'],['license','Licence']])if((previous[key]||'')!==(current[key]||''))out.push({kind:'metadata',text:`${label}: ${previous[key]||'not supplied'} → ${current[key]||'not supplied'}`});
  const before=new Map((previous.resources||[]).map(r=>[r.id,r]));const after=new Map((current.resources||[]).map(r=>[r.id,r]));
- for(const [id,r] of after){const old=before.get(id);if(!old)out.push({kind:'resource',text:`Resource added to metadata: ${r.name||id}`});else{if(old.url!==r.url)out.push({kind:'resource',text:`Resource URL changed: ${r.name||id}`,before:old.url,after:r.url});const a=old.check?.status,b=r.check?.status;if(a&&b&&a!==b&&a!=='not_checked'&&b!=='not_checked')out.push({kind:'availability',text:`Resource response changed: ${r.name||id} — ${STATUS[a]} → ${STATUS[b]}`});}}
+ for(const [id,r] of after){const old=before.get(id);if(!old)out.push({kind:'resource',text:`Resource added to metadata: ${r.name||id}`});else{if(old.url!==r.url)out.push({kind:'resource',text:`Resource URL changed: ${r.name||id}`,before:old.url,after:r.url});const a=old.check?.status,b=r.check?.status;if(old.url===r.url&&a&&b&&a!==b&&a!=='not_checked'&&b!=='not_checked')out.push({kind:'availability',text:`Resource response changed: ${r.name||id} — ${STATUS[a]} → ${STATUS[b]}`});}}
  for(const [id,r] of before)if(!after.has(id))out.push({kind:'resource',text:`Resource no longer listed in metadata: ${r.name||id}. File deletion has not been established.`});
  return out;
 }

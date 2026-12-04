@@ -6,5 +6,8 @@
   {"id":"000fe5aa-1d77-42d1-bfe7-458c51dacfef","label":"Historical border waits","theme":"Transportation"},
   {"id":"fe8020ad-51a1-4752-a509-b011a48411a8","label":"Air border waits","theme":"Transportation"},
   {"id":"74ca048c-0ac9-4400-8e6c-82dee15f469f","label":"Contracting overview","theme":"Public spending"},
-  {"id":"2d90548d-50ef-4802-91f8-c59c5cf68251","label":"Open Government API","theme":"Government infrastructure"}
+  {"id":"2d90548d-50ef-4802-91f8-c59c5cf68251","label":"Open Government API","theme":"Government infrastructure"},
+  {"id":"432527ab-7aac-45b5-81d6-7597107a7013","label":"Federal grants and contributions","theme":"Public spending"},
+  {"id":"90fed587-1364-4f33-a9ee-208181dc0b97","label":"Positive LMIA employers","theme":"Employment"},
+  {"id":"4b60228a-2b78-45d3-8e05-f7150b8fe8d8","label":"Charity returns for 2025","theme":"Charities"}
 ]

@@ -24,13 +24,23 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch()
+                import os
+                browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'))
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.locator(".dataset-button").first.wait_for()
                 assert page.locator(".dataset-button").count() >= 8
+                page.locator(".overview-row").filter(has_text="Canadian sanctions").click()
+                assert "Sanctions" in page.locator(".connections").inner_text() or "sanctions" in page.locator(".connections").inner_text()
+                page.get_by_text("Full download history").click()
+                page.locator(".record-history li a").last.click()
+                page.locator("#detail h3").wait_for()
+                assert "sanction" in page.locator("#detail").inner_text().lower()
+                assert page.locator("#capture").input_value() != "0"
+                page.locator("#capture").select_option("0")
+                page.locator("#overview .overview-row").first.wait_for()
                 page.locator("#search").fill("border")
                 assert page.locator(".dataset-button").count() == 3
                 page.locator(".dataset-button").filter(has_text="Historical border waits").click()
@@ -49,7 +59,7 @@ def main():
                 assert page.locator(".dataset-button").count() > 0
                 page.locator("#state").select_option("")
                 page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
-                page.set_viewport_size({"width": 390, "height": 844})
+                page.set_viewport_size({"width": 320, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
                 assert not errors, errors

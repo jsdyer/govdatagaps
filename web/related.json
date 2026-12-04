@@ -1,0 +1,57 @@
+{
+  "0797e893-751e-4695-8229-a5066e4fe43c": [
+    "atip",
+    "atip",
+    "Search completed access requests"
+  ],
+  "d8f85d91-7dec-4fd1-8055-483b77225d8b": [
+    "contracts",
+    "contractpatterns",
+    "Explore federal awards and amendments"
+  ],
+  "ab076f2e-94b1-4039-bb3d-58002deb826d": [
+    "sanctions",
+    "sanctionsledger",
+    "Compare saved Canadian sanctions lists"
+  ],
+  "d4a716f5-a2fc-4c3c-88ed-451fe05900e4": [
+    "border-waits",
+    "borderpulse",
+    "Look up border crossings"
+  ],
+  "000fe5aa-1d77-42d1-bfe7-458c51dacfef": [
+    "historical-border-waits",
+    "borderpulse",
+    "Explore border crossing reports"
+  ],
+  "fe8020ad-51a1-4752-a509-b011a48411a8": [
+    "air-border-waits",
+    "terminalpulse",
+    "Compare airport passenger traffic"
+  ],
+  "74ca048c-0ac9-4400-8e6c-82dee15f469f": [
+    "contracting-overview",
+    "contractpatterns",
+    "Explore related federal contracts"
+  ],
+  "2d90548d-50ef-4802-91f8-c59c5cf68251": [
+    "open-government-api",
+    "datasetexplorer",
+    "Search federal datasets"
+  ],
+  "432527ab-7aac-45b5-81d6-7597107a7013": [
+    "grants",
+    "granttrail",
+    "Explore grants by recipient"
+  ],
+  "90fed587-1364-4f33-a9ee-208181dc0b97": [
+    "employers",
+    "lmiatrail",
+    "Look up employers with positive assessments"
+  ],
+  "4b60228a-2b78-45d3-8e05-f7150b8fe8d8": [
+    "charities-2025",
+    "charityflows",
+    "Compare registered charity filings"
+  ]
+}

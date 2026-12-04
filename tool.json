@@ -1,14 +1,17 @@
 {
   "id": "govdatagaps",
   "title": "Government Data Gap Detector",
-  "description": "Follow changes, publication gaps and download availability in a curated federal dataset watchlist.",
+  "description": "Which federal downloads still work? Compare weekly checks, follow changed links and save dated evidence for an access request.",
   "category": "explorers",
   "tags": [
     "open-data",
     "government",
     "changes",
     "metadata",
-    "atip"
+    "atip",
+    "download history",
+    "federal contracts",
+    "border waits"
   ],
   "icon": "database",
   "url": "/govdatagaps/",
@@ -17,7 +20,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Weekly observations of eight federal CKAN records retain metadata changes and sampled resource responses; network errors are not treated as deleted data.",
+    "detail": "Weekly samples of selected federal catalogue records track metadata changes and download responses. A failed request alone cannot establish deletion.",
     "cadence": "Weekly"
   }
 }
