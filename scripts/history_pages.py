@@ -51,14 +51,17 @@ def build_history(stage, counter):
     index = {}
     for key, entries in history.items():
         row = latest[key]
-        slug,tool,action = links.get(key,[key,'datasetexplorer','Explore federal datasets'])
+        slug,tool,action,relation,note = links.get(key,[key,'datasetexplorer','Explore federal datasets','related','Check the linked catalogue for context.'])
+        if relation not in ('source','related') or not note.strip():
+            raise ValueError('Check the tool relationship and explanation')
+        role = 'CoolCode source' if relation == 'source' else 'Related topic'
         if not re.fullmatch('[a-z0-9-]+',slug) or not re.fullmatch('[a-z0-9-]+',tool):
             raise ValueError('Invalid history or tool path')
         path = 'records/'+slug+'/'
         urls.append(BASE+path)
         other = 'https://coolcode.ca/'+tool+'/'
         entries.reverse()
-        index[key] = dict(path=path,tool=other,action=action,entries=entries)
+        index[key] = dict(path=path,tool=other,action=action,role=role,note=note,entries=entries)
         def evidence(item):
             events = ', '.join(item['events']) or ('No tracked change' if item['compared'] else 'First or unpaired check')
             return f"""<li><a href="../../?dataset={key}&amp;capture={item['id']}#detail">{esc(item['date'])}</a>
@@ -78,7 +81,7 @@ def build_history(stage, counter):
         <body data-tool-id="govdatagaps"><main class="shell record-history"><a href="../../">← Compare federal datasets</a>
         <p class="eyebrow">DOWNLOAD HISTORY · CANADA</p><h1>{label}</h1><p>{esc(row.get('title') or '')}</p>
         <p><a href="{esc(source)}">Official catalogue record</a> · <a href="{other}">{esc(action)}</a></p>
-        <h2>Which downloads responded?</h2><p>Choose a UTC time to see individual URLs and save evidence. Each fraction counts reachable links among those sampled. A blocked or inconclusive request can work from another network. A successful response alone cannot verify the file contents.</p>
+        <p><strong>{role}</strong> · {esc(note)} The weekly sample can check different files from the ones a tool imports. Check the tool for its own update date.</p><h2>Which downloads responded?</h2><p>Choose a UTC time to see individual URLs and save evidence. Each fraction counts reachable links among those sampled. A blocked or inconclusive request can work from another network. A successful response alone cannot verify the file contents.</p>
         <ol>{''.join(map(evidence,entries))}</ol><p>Changes compare consecutive captures by record ID, portal timestamp, file list and response category for the same resource ID and URL. Samples can vary.</p>
         <a href="/">CoolCode.ca</a></main></body></html>""",encoding='utf-8')
     (stage/'data/history.json').write_text(json.dumps(index,ensure_ascii=False),encoding='utf-8')

@@ -2,56 +2,78 @@
   "0797e893-751e-4695-8229-a5066e4fe43c": [
     "atip",
     "atip",
-    "Search completed access requests"
+    "Search completed access requests",
+    "source",
+    "ATIP Records Explorer imports completed summaries from the English ati-all.csv file."
   ],
   "d8f85d91-7dec-4fd1-8055-483b77225d8b": [
     "contracts",
     "contractpatterns",
-    "Explore federal awards and amendments"
+    "Explore federal awards and amendments",
+    "source",
+    "Contract Patterns reads federal contract disclosures from this dataset."
   ],
   "ab076f2e-94b1-4039-bb3d-58002deb826d": [
     "sanctions",
     "sanctionsledger",
-    "Compare saved Canadian sanctions lists"
+    "Compare saved Canadian sanctions lists",
+    "source",
+    "Sanctions Ledger uses the consolidated XML list. Its HTTPS source address can differ from the link in the catalogue."
   ],
   "d4a716f5-a2fc-4c3c-88ed-451fe05900e4": [
     "border-waits",
     "borderpulse",
-    "Look up border crossings"
+    "Look up border crossings",
+    "source",
+    "Border Pulse reads the English CBSA crossing feed listed here."
   ],
   "000fe5aa-1d77-42d1-bfe7-458c51dacfef": [
     "historical-border-waits",
     "borderpulse",
-    "Explore border crossing reports"
+    "Explore border crossing reports",
+    "source",
+    "Border Pulse uses historical crossing reports from this collection. This week\u2019s sample can cover other files."
   ],
   "fe8020ad-51a1-4752-a509-b011a48411a8": [
     "air-border-waits",
     "terminalpulse",
-    "Compare airport passenger traffic"
+    "Compare airport passenger traffic",
+    "related",
+    "Terminal Pulse covers passenger traffic and screening. Its statistics come from different sources."
   ],
   "74ca048c-0ac9-4400-8e6c-82dee15f469f": [
     "contracting-overview",
     "contractpatterns",
-    "Explore related federal contracts"
+    "Explore related federal contracts",
+    "related",
+    "Contract Patterns uses the wider federal disclosure dataset. This record covers a separate contracting overview."
   ],
   "2d90548d-50ef-4802-91f8-c59c5cf68251": [
     "open-government-api",
     "datasetexplorer",
-    "Search federal datasets"
+    "Search federal datasets",
+    "related",
+    "Dataset Explorer searches a catalogue export. This record describes the government API."
   ],
   "432527ab-7aac-45b5-81d6-7597107a7013": [
     "grants",
     "granttrail",
-    "Explore grants by recipient"
+    "Explore grants by recipient",
+    "source",
+    "Grant Trail uses selected disclosures from this federal grants and contributions dataset."
   ],
   "90fed587-1364-4f33-a9ee-208181dc0b97": [
     "employers",
     "lmiatrail",
-    "Look up employers with positive assessments"
+    "Look up employers with positive assessments",
+    "source",
+    "LMIA Trail uses quarterly employer workbooks from this collection."
   ],
   "4b60228a-2b78-45d3-8e05-f7150b8fe8d8": [
     "charities-2025",
     "charityflows",
-    "Compare registered charity filings"
+    "Compare registered charity filings",
+    "source",
+    "Charity Flows uses selected tables from this CRA package alongside other filing years."
   ]
 }

@@ -3,12 +3,12 @@
 A public browser tool at **https://coolcode.ca/govdatagaps/** for following a small federal dataset watchlist. Inspect source metadata, sampled download responses and changes across immutable weekly captures. Export a filtered resource CSV or an individual evidence note for follow-up research and access-to-information requests.
 
 <!-- coolcode:guide -->
-Start with the rows marked unclear or missing. Compare the last eight checks, then open a dated record to inspect the individual URLs or save an evidence note. Follow federal awards into Contract Patterns or access requests into ATIP Records Explorer. A failed sample alone cannot establish deletion.
+Filter the board to CoolCode sources or related topics. Grant Trail uses the federal grants dataset, while Terminal Pulse uses different airport statistics. Weekly samples may check different files from a tool’s imports. Start with rows marked unclear or missing. Compare the last eight checks, then open a dated record to inspect the individual URLs or save an evidence note. Follow federal awards into Contract Patterns or access requests into ATIP Records Explorer. A failed sample alone cannot establish deletion.
 <!-- /coolcode:guide -->
 
 The board ends at the selected capture. Each dot represents one capture of that record. A fraction counts reachable links out of sampled links. The change column tracks catalogue presence, the portal timestamp, file IDs and URLs, and changes in response category for a sampled ID at the same URL. A replacement URL starts a new comparison. Full histories include earlier captures and permanent links back to each check.
 
-Add optional related tools in web/related.json by catalogue ID with a stable page slug, tool slug and link text. The offline build regenerates /records/ pages and sitemap.xml. Related tools may use separate sources and dates.
+Maintain web/related.json by catalogue ID. Each row holds the page slug, tool slug, link text, relationship (source or related) and a plain-language explanation. Confirm source mappings against the linked importer when its inputs change. These labels describe current tool inputs even on older observations. The offline build regenerates /records/ pages and sitemap.xml. Related tools may use separate sources and dates.
 
 ## What works
 

@@ -18,7 +18,7 @@ async function renderDetail(){const version=++renderVersion;const row=snapshot.d
  if(info){
    const nav=node('p',undefined,'connections');
    append(nav,Object.assign(node('a','Full download history'),{href:'./'+info.path}),' · ',link(info.action,info.tool));
-   detail.append(nav);
+   detail.append(node('p',info.role+' · '+info.note),nav);
  }
  const permalink=node('a','Link to this check');
  permalink.href='?dataset='+encodeURIComponent(row.id)+'&capture='+manifest.captures[currentIndex].id+'#detail';
@@ -50,6 +50,19 @@ function showBoard(){
  append(panel,node('h2','Which downloads need a look?'),
    node('p',count(flagged)+' datasets with a missing or uncertain response · '+count(changed)+' with changes since the preceding check. Select a row to inspect its files.'),
    node('p','Bars show the fraction of sampled URLs reached. Dots show up to eight checks, oldest first. A streak describes the dataset’s overall result. Sampled files can change. Green means all sampled links responded, amber means uncertain, red means missing and grey means untested.','publisher'));
+ const choices=node('div',undefined,'scope-buttons');
+ const groupButtons=[];
+ for(const role of ['All records','CoolCode source','Related topic']){
+   const matches=role==='All records'?observations:observations.filter(x=>x.info.role===role);
+   const b=node('button',role+' ('+matches.length+')');
+   b.type='button';b.setAttribute('aria-pressed',String(role==='All records'));
+   b.onclick=()=>{
+     for(const button of groupButtons)button.setAttribute('aria-pressed',String(button===b));
+     for(const row of panel.querySelectorAll('.overview-row'))row.hidden=role!=='All records'&&row.dataset.role!==role;
+   };
+   groupButtons.push(b);choices.append(b);
+ }
+ panel.append(choices);
  observations.sort((a,b)=>Number(flagged(b))-Number(flagged(a))||Number(changed(b))-Number(changed(a)));
  for(const {row,info,item} of observations){
    const button=node('button',undefined,'overview-row');
@@ -69,7 +82,10 @@ function showBoard(){
    const repeats=run===-1?history.length:run;
    if(flagged({item}) && repeats>1)measure.append(node('small',' · '+repeats+' checks in a row'));
    if(total){const meter=node('progress');meter.max=total;meter.value=n;meter.setAttribute('aria-label','Sampled links reached');measure.append(meter);}
-   append(button,node('strong',row.label),measure,marks,node('span',[flagged({item})?item.codes:'',item.events.join(' · ')||(!item.compared?'First or unpaired check':'No tracked change')].filter(Boolean).join(' · ')));
+   button.dataset.role=info.role;
+   const label=node('strong',row.label);
+   label.append(node('small',info.role));
+   append(button,label,measure,marks,node('span',[flagged({item})?item.codes:'',item.events.join(' · ')||(!item.compared?'First or unpaired check':'No tracked change')].filter(Boolean).join(' · ')));
    button.onclick=()=>{
      for(const id of ['search','theme','state'])$(id).value='';
      selectedId=row.id;showAll=false;renderList();renderDetail();

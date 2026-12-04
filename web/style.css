@@ -15,3 +15,9 @@
 @media(max-width:760px){.overview-row{grid-template-columns:1fr 1fr;font-size:.88rem;padding:.8rem;overflow-wrap:anywhere}.marks{font-size:.9rem}}
 
 #capture{width:auto;max-width:100%}
+.scope{border-left:4px solid var(--teal);padding:.3rem 1.25rem;margin:1.25rem 0 2rem;max-width:80ch}
+.scope h2{font-size:1.5rem;margin:.25rem 0}
+.scope-buttons{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0}
+.scope-buttons button[aria-pressed=true]{background:#163f3b;color:white;text-decoration:underline}
+.overview-row small{display:block;font-weight:400;margin-top:.3rem}
+.overview-row[hidden]{display:none}

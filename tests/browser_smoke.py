@@ -32,6 +32,10 @@ def main():
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.locator(".dataset-button").first.wait_for()
                 assert page.locator(".dataset-button").count() >= 8
+                page.locator('.scope-buttons button').last.click()
+                assert page.locator('.overview-row:visible').filter(has_text='Air border waits').count()==1
+                assert page.locator('.overview-row:visible').filter(has_text='Canadian sanctions').count()==0
+                page.locator('.scope-buttons button').nth(1).click()
                 page.locator(".overview-row").filter(has_text="Canadian sanctions").click()
                 assert "Sanctions" in page.locator(".connections").inner_text() or "sanctions" in page.locator(".connections").inner_text()
                 page.get_by_text("Full download history").click()
