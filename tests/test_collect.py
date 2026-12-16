@@ -17,6 +17,34 @@ class FakeResponse:
 
 
 class CollectionTests(unittest.TestCase):
+    def test_resource_ids_unique_in_each_dataset_before_comparison(self):
+        def dataset(key, resources):
+            return dict(id=key, state='present', title='File', source_api='example',
+                        source_sha256='digest', resources=resources)
+
+        snapshot = dict(schema_version=1, captured_at='2026-12-16',
+                        datasets=[dataset('a', [{'id':'x'}]), dataset('b', [{'id':'x'}])])
+        collect.validate(snapshot)
+        for resources in ([{}], [{'id':''}], [{'id':'  '}], [{'id':None}], [{'id':'x'}, {'id':'x'}]):
+            with self.subTest(resources=resources), self.assertRaisesRegex(ValueError, 'resource ID'):
+                collect.validate({**snapshot, 'datasets':[dataset('a', resources)]})
+        with self.assertRaisesRegex(ValueError, 'resource list'):
+            collect.normalize({}, {'id':'a'}, 'digest')
+
+    def test_ambiguous_files_stop_collection_before_probing_or_publishing(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary)
+            (root/'config').mkdir()
+            (root/'config/watchlist.json').write_text('[{"id":"x","label":"X"}]')
+            raw={'id':'x','resources':[{'id':'a','url':'https://example.org/a'}, {'id':'a','url':'https://example.org/b'}]}
+            body=json.dumps({'success':True,'result':raw}).encode()
+            with patch.object(collect,'metadata_request',return_value=FakeResponse(body)), \
+                 patch.object(collect,'check_resource') as probe, patch.object(collect.time,'sleep'):
+                with self.assertRaisesRegex(ValueError, 'Duplicate resource ID'):
+                    collect.collect(root)
+                probe.assert_not_called()
+            self.assertFalse((root/'web/data').exists())
+
     def test_response_classes_keep_blocked_and_missing_distinct(self):
         for code, expected in [(200,'reachable'),(206,'reachable'),(404,'unavailable'),(410,'unavailable'),(403,'blocked'),(429,'blocked'),(503,'inconclusive')]:
             self.assertEqual(collect.classify_status(code), expected)

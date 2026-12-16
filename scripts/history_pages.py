@@ -4,6 +4,8 @@ import json
 from urllib.parse import urlsplit
 import re
 
+from collect import validate
+
 BASE = 'https://coolcode.ca/govdatagaps/'
 
 
@@ -39,7 +41,9 @@ def build_history(stage, counter):
     captures = read(stage/'data/manifest.json')['captures']
     history, latest, previous = {}, {}, {}
     for capture in reversed(captures):
-        rows = read(stage/capture['file'])['datasets']
+        snapshot = read(stage/capture['file'])
+        validate(snapshot)
+        rows = snapshot['datasets']
         for row in rows:
             key = row['id']
             item = describe(row,previous.get(key))

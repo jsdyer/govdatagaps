@@ -4,6 +4,20 @@ import {changes,needsReview,filterRows,evidenceCsv,safeUrl,ageDays,resourceCount
 const row={id:'a',state:'present',title:'Contracts',label:'Contracts',theme:'Spending',publisher:'Treasury Board',metadata_modified:'2026-01-01T00:00:00',frequency:'P3M',source_url:'https://open.canada.ca/data/en/dataset/a',resources:[{id:'r',name:'File',url:'https://example.com/data.csv',check:{status:'reachable',http_status:200,checked_at:'2026-11-23T00:00:00Z'}}]};
 const at='2026-11-23T00:00:00Z';
 test('first actual observation is a baseline, never a list of new or missing resources',()=>{assert.equal(changes(undefined,row)[0].kind,'baseline');assert.equal(changes(row,structuredClone(row)).length,0);});
+test('ambiguous identities suppress file comparisons in either capture and preserve metadata changes',()=>{
+ const file=row.resources[0];
+ for(const resources of [undefined,[{}],[{id:' '}],[{id:null}],[file,{...file,url:'https://example.com/another.csv'}]]){
+  const invalid={...row,resources,title:'Edited'};
+  for(const diff of [changes(invalid,row),changes(row,invalid)]){
+   assert.deepEqual(diff.map(d=>d.kind),['metadata','unmatched']);
+   assert.match(diff[1].text,/could not be compared/);
+  }
+ }
+});
+test('export row order and _id cannot change the matched file',()=>{
+ const a={...row.resources[0],_id:1}, b={id:'s',url:'https://example.com/second.csv',_id:2};
+ assert.deepEqual(changes({...row,resources:[a,b]},{...row,resources:[{...b,_id:1},{...a,_id:2}]}),[]);
+});
 test('catalogue Not Found is distinct from a confirmed deletion',()=>{const missing={...row,state:'not_found',resources:[]};const diff=changes(row,missing);assert.equal(diff[0].kind,'missing');assert.match(diff[0].text,/does not establish why/);assert.equal(changes(missing,row)[0].kind,'returned');});
 test('blocked checks do not count as missing files; optional age is analyst supplied',()=>{const blocked={...row,resources:[{check:{status:'blocked'}}]};assert.equal(needsReview(blocked,at,0),false);assert.equal(needsReview(blocked,at,90),true);assert.equal(needsReview({...row,resources:[{check:{status:'unavailable'}}]},at),true);});
 test('changes track removed resource metadata and changed URLs without claiming body differences',()=>{const next=structuredClone(row);next.resources[0].url='https://example.com/new.csv';assert.equal(changes(row,next)[0].before,row.resources[0].url);const removed=changes(row,{...row,resources:[]});assert.match(removed[0].text,/File deletion has not been established/);});

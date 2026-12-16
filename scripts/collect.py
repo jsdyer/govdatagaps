@@ -89,8 +89,10 @@ def english(value):
 
 
 def normalize(raw, item, digest):
+    if not isinstance(raw.get('resources'), list):
+        raise ValueError(f"Missing resource list for {item['id']}")
     resources = []
-    for r in raw.get('resources', []):
+    for r in raw['resources']:
         resources.append({k: v for k, v in {
             'id': r.get('id', ''), 'name': english(r.get('name_translated')) or r.get('name', ''),
             'url': r.get('url', ''), 'format': r.get('format', ''), 'language': r.get('language', []),
@@ -104,18 +106,31 @@ def normalize(raw, item, digest):
             'source_api': BASE + urlencode({'id': item['id']}), 'source_sha256': digest, 'resources': resources}
 
 
+def validate_ids(rows, label):
+    """Reject ambiguous keys before sampling or constructing any comparison map."""
+    seen = set()
+    for row in rows:
+        key = row.get('id')
+        if not isinstance(key, str) or not key or key.strip() != key:
+            raise ValueError(f'Missing or invalid {label} ID')
+        if key in seen:
+            raise ValueError(f'Duplicate {label} ID: {key}')
+        seen.add(key)
+
+
 def validate(snapshot):
     if snapshot.get('schema_version') != 1 or not snapshot.get('captured_at') or not snapshot.get('datasets'):
         raise ValueError('Incomplete snapshot')
-    ids = [x['id'] for x in snapshot['datasets']]
-    if len(set(ids)) != len(ids):
-        raise ValueError('Duplicate dataset IDs')
+    validate_ids(snapshot['datasets'], 'dataset')
     for row in snapshot['datasets']:
         if row['state'] not in ('present', 'not_found') or not row.get('source_api'):
             raise ValueError('Invalid dataset state')
         if row['state'] == 'present' and (not row.get('title') or not row.get('source_sha256')):
             raise ValueError('Missing source identity')
-        for resource in row.get('resources', []):
+        if not isinstance(row.get('resources'), list):
+            raise ValueError(f"Missing resource list for {row['id']}")
+        validate_ids(row['resources'], 'resource')
+        for resource in row['resources']:
             if resource.get('check', {}).get('status', 'not_checked') not in ('reachable', 'unavailable', 'blocked', 'inconclusive', 'not_checked'):
                 raise ValueError('Invalid resource observation')
 
@@ -167,6 +182,7 @@ def collect(root=ROOT, check_limit=2):
             raise ValueError(f"Invalid or unsuccessful metadata response for {item['id']}")
         print(f"Metadata: {item['label']}", flush=True)
         time.sleep(0.4)
+    validate(snapshot)
     for row in snapshot['datasets']:
         # Deterministic sample: downloadable formats first, English first, then ID.
         priority = lambda r: (r['format'].lower() not in ('csv', 'json', 'xml', 'xlsx', 'zip'), 'en' not in r.get('language', []), r['id'])

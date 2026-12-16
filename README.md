@@ -24,6 +24,8 @@ Maintain web/related.json by catalogue ID. Each row holds the page slug, tool sl
 
 Transient portal metadata failures get up to two retries. Individual download checks retain their observed response.
 
+We compare files within each catalogue record by CKAN resource ID. Export row numbers and file order play no part in matching. Missing resource lists, blank IDs or repeated IDs in the same record stop a refresh before any download checks. The previous capture stays available. The browser also skips file comparisons if either capture has ambiguous identifiers.
+
 The December 4 expansion was sampled from a separate development network. Responses can vary by network, request method and time.
 
 The first actual capture was taken on **2026-11-23 UTC**. It contains eight records and 84 resource entries, of which 16 URLs were checked. No historical changes are fabricated. The first capture returned 15 reachable responses and one inconclusive HTTP 503 response for the sanctions XML resource; this is an observed response, not evidence that the XML was deleted.

@@ -5,6 +5,16 @@ export function dateText(value){if(!value)return 'Not supplied';const d=new Date
 export function ageDays(modified,asOf){if(!modified)return null;const n=Date.parse(modified.endsWith('Z')?modified:modified+'Z'),t=Date.parse(asOf);return Number.isFinite(n)&&Number.isFinite(t)?Math.max(0,Math.floor((t-n)/86400000)):null;}
 export function resourceCounts(row){return (row.resources||[]).reduce((a,r)=>{const s=r.check?.status||'not_checked';a[s]=(a[s]||0)+1;return a;},{});}
 export function needsReview(row,asOf,threshold=0){const c=resourceCounts(row);return row.state==='not_found'||Boolean(c.unavailable)||(threshold>0 && ageDays(row.metadata_modified,asOf)>threshold);}
+function resourceIndex(resources){
+ if(!Array.isArray(resources))return null;
+ const byId=new Map();
+ for(const resource of resources){
+  const id=resource?.id;
+  if(typeof id!=='string'||!id||id.trim()!==id||byId.has(id))return null;
+  byId.set(id,resource);
+ }
+ return byId;
+}
 export function changes(previous,current){
  if(!previous)return [{kind:'baseline',text:'First observation or no matching record in the preceding capture.'}];
  if(previous.state==='present'&&current.state==='not_found')return [{kind:'missing',text:'CKAN returned an explicit Not Found response for this previously observed record. This does not establish why it is unavailable.'}];
@@ -12,7 +22,8 @@ export function changes(previous,current){
  if(current.state!=='present')return [];
  const out=[];
  for(const [key,label] of [['title','Title'],['publisher','Publisher'],['metadata_modified','Portal metadata timestamp'],['dataset_modified','Publisher modification date'],['frequency','Declared update frequency'],['license','Licence']])if((previous[key]||'')!==(current[key]||''))out.push({kind:'metadata',text:`${label}: ${previous[key]||'not supplied'} → ${current[key]||'not supplied'}`});
- const before=new Map((previous.resources||[]).map(r=>[r.id,r]));const after=new Map((current.resources||[]).map(r=>[r.id,r]));
+ const before=resourceIndex(previous.resources),after=resourceIndex(current.resources);
+ if(!before||!after)return [...out,{kind:'unmatched',text:'File changes could not be compared. A resource list is missing or its file IDs are missing, invalid or repeated.'}];
  for(const [id,r] of after){const old=before.get(id);if(!old)out.push({kind:'resource',text:`Resource added to metadata: ${r.name||id}`});else{if(old.url!==r.url)out.push({kind:'resource',text:`Resource URL changed: ${r.name||id}`,before:old.url,after:r.url});const a=old.check?.status,b=r.check?.status;if(old.url===r.url&&a&&b&&a!==b&&a!=='not_checked'&&b!=='not_checked')out.push({kind:'availability',text:`Resource response changed: ${r.name||id} — ${STATUS[a]} → ${STATUS[b]}`});}}
  for(const [id,r] of before)if(!after.has(id))out.push({kind:'resource',text:`Resource no longer listed in metadata: ${r.name||id}. File deletion has not been established.`});
  return out;
