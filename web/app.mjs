@@ -19,13 +19,18 @@ function signal(row){
  if(!c.reachable)return 'No URLs checked';
  return c.reachable+(c.reachable===1?' checked URL reachable':' checked URLs reachable');
 }
+const narrowScreen=matchMedia('(max-width:780px)');
+narrowScreen.addEventListener('change',()=>{
+ if(snapshot && Object.keys(historyIndex).length)renderTrend();
+});
 function renderTrend(){
  const chart=$('trend');
  chart.replaceChildren();
- const count=5;
- const start=Math.max(0,Math.min(currentIndex-2,manifest.captures.length-count));
- for(const [i,capture] of manifest.captures.entries()){
-   if(i<start||i>=start+count)continue;
+ const count=narrowScreen.matches?5:9;
+ const start=Math.max(0,Math.min(currentIndex-Math.floor(count/2),manifest.captures.length-count));
+ // Show the oldest capture on the left. Each light is one sampled URL.
+ const shown=manifest.captures.slice(start,start+count).map((capture,offset)=>[start+offset,capture]).reverse();
+ for(const [i,capture] of shown){
    const {reached,checked}=linkTotals(historyIndex,capture.id);
    const b=node('button');
    b.type='button';
@@ -33,16 +38,16 @@ function renderTrend(){
    b.setAttribute('aria-pressed',String(i===currentIndex));
    b.setAttribute('aria-label',dateText(capture.captured_at)+' · '+reached+' of '+checked+' checked URLs reached');
    b.title=b.getAttribute('aria-label');
-   const date=new Date(capture.captured_at).toLocaleDateString('en-CA',{month:'short',day:'numeric',timeZone:'UTC'});
+   const instant=new Date(capture.captured_at);
+   const date=instant.toLocaleDateString('en-CA',{month:'short',timeZone:'UTC'}).slice(0,3)+' '+instant.getUTCDate();
    const stamp=node('span',date,'when');
    stamp.append(node('small',capture.captured_at.slice(11,16)));
    const track=node('span',undefined,'track');
-   if(checked){
-     const fill=node('span');
-     fill.style.width=100*reached/checked+'%';
-     track.append(fill);
-   }
-   append(b,stamp,track,node('strong',checked?reached+' / '+checked:'—'));
+   track.setAttribute('aria-hidden','true');
+   for(let n=0;n<checked;n++)track.append(node('span',undefined,n<reached?'on':'other'));
+   const total=node('strong',checked?String(reached):'—');
+   if(checked)total.append(node('small','/'+checked));
+   append(b,stamp,track,total);
    b.onclick=async()=>{
      if(i===currentIndex&&$('capture').value===String(i))return;
      $('capture').value=String(i);
@@ -53,7 +58,7 @@ function renderTrend(){
    };
    chart.append(b);
  }
- $('chart-note').textContent='Select a capture (UTC) · Links reached / links checked';
+ $('chart-note').textContent='Choose a date. Each light represents one URL.';
 }
 function renderList(){
  const q=$('search').value.trim();
@@ -141,7 +146,7 @@ function showBoard(){
  const count=fn=>observations.filter(fn).length;
  append(panel,node('h2','Which downloads need a look?'),
    node('p',count(flagged)+' datasets with a missing or uncertain response · '+count(changed)+' with changes since the preceding check. Selecting a row clears the watchlist search, subject and observation filters.'),
-   node('p','Bars show the fraction of sampled URLs reached. Dots show up to eight checks, oldest first. A streak describes the dataset’s overall result. Sampled files can change. Green means all sampled links responded, amber means uncertain, red means missing and grey means untested.','publisher'));
+   node('p','Bars show the fraction of sampled URLs reached. Dots show up to eight checks, oldest first. A streak describes the dataset’s overall result. Sampled files can change. Blue means all sampled links responded, orange means uncertain, red means missing and grey means untested.','publisher'));
  const choices=node('div',undefined,'scope-buttons');
  const groupButtons=[];
  for(const role of ['All records','CoolCode source','Related topic']){

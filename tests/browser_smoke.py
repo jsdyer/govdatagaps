@@ -15,6 +15,20 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def check_signal_board(page, limit):
+    page.wait_for_function("""limit =>
+        document.querySelectorAll('#trend button').length ===
+        Math.min(limit, document.querySelectorAll('#capture option').length)""", arg=limit)
+    active = page.locator('#trend button[aria-pressed=true]')
+    assert active.get_attribute('data-capture') == page.locator('#capture').input_value()
+    checked = int(page.locator('#metric-checked').inner_text())
+    assert active.locator('.track span').count() == checked
+    if checked:
+        reached = active.locator('.track .on').count()
+        assert active.locator('strong').inner_text() == f'{reached}/{checked}'
+    assert page.locator('#find button svg').is_visible()
+
+
 def main():
     screenshots = ROOT / "browser-checks"
     screenshots.mkdir(exist_ok=True)
@@ -32,9 +46,15 @@ def main():
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.locator(".dataset-button").first.wait_for()
                 assert page.locator(".dataset-button").count() >= 8
-                page.locator('#trend button[data-capture="1"]').click()
+                check_signal_board(page, 9)
+                page.locator('#trend button[data-capture="1"]').press('Enter')
                 page.locator('#trend button[data-capture="1"][aria-pressed=true]').wait_for()
                 assert page.locator('#capture').input_value() == '1'
+                check_signal_board(page, 9)
+                page.set_viewport_size({"width": 390, "height": 844})
+                check_signal_board(page, 5)
+                page.set_viewport_size({"width": 1280, "height": 1000})
+                check_signal_board(page, 9)
                 page.locator('#trend button[data-capture="0"]').click()
                 page.locator('#trend button[data-capture="0"][aria-pressed=true]').wait_for()
                 assert page.locator('#capture').input_value() == '0'
