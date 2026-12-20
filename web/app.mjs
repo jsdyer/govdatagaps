@@ -1,4 +1,4 @@
-import {STATUS,frequency,dateText,ageDays,resourceCounts,needsReview,changes,filterRows,safeUrl,evidenceCsv,reportText} from './model.mjs';
+import {STATUS,frequency,dateText,ageDays,resourceCounts,needsReview,changes,filterRows,safeUrl,evidenceCsv,reportText,linkTotals} from './model.mjs?v=watchlist2';
 const $=id=>document.getElementById(id);
 let manifest,snapshot,selectedId,visible=[],currentIndex=0,showAll=false,renderVersion=0;
 const cache=new Map();
@@ -9,10 +9,101 @@ function rawLink(text,file){const a=node('a',text);if(/^\.\/data\/snapshots\/[A-
 function download(content,name,type='text/plain;charset=utf-8'){const url=URL.createObjectURL(new Blob([content],{type}));const a=node('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 async function load(index){if(!manifest.captures[index])return null;const c=manifest.captures[index];if(cache.has(c.id))return cache.get(c.id);if(!/^\.\/data\/snapshots\/[A-Za-z0-9]+\/snapshot\.json$/.test(c.file))throw Error('Invalid capture path');const response=await fetch(c.file);if(!response.ok)throw Error(`Capture request failed (${response.status})`);const value=await response.json();if(value.schema_version!==1||!Array.isArray(value.datasets))throw Error('Unsupported capture format');cache.set(c.id,value);return value;}
 function threshold(){return Number($('threshold').value);}
-function signal(row){const c=resourceCounts(row);if(row.state==='not_found')return 'Catalogue returned Not Found';if(c.unavailable)return `${c.unavailable} URL not found`;if(threshold()&&ageDays(row.metadata_modified,snapshot.captured_at)>threshold())return 'Metadata exceeds your age threshold';if(c.blocked||c.inconclusive)return `${(c.blocked||0)+(c.inconclusive||0)} check inconclusive`;return `${c.reachable||0} checked URLs reachable`;}
-function renderList(){visible=filterRows(snapshot.datasets,{query:$('search').value.trim(),theme:$('theme').value,state:$('state').value,asOf:snapshot.captured_at,threshold:threshold()});if(!visible.some(r=>r.id===selectedId))selectedId=visible[0]?.id;const list=$('dataset-list');list.replaceChildren();for(const row of visible){const b=node('button',undefined,'dataset-button');b.type='button';b.setAttribute('aria-pressed',String(row.id===selectedId));append(b,node('span',row.label,'name'),node('span',`${row.theme} · ${frequency(row.frequency)}`,'meta'),node('span',signal(row),'signal'+(needsReview(row,snapshot.captured_at,threshold())?' warning':'')));b.addEventListener('click',()=>{selectedId=row.id;showAll=false;renderList();renderDetail();});list.append(b);}$('status').textContent=`${visible.length} of ${snapshot.datasets.length} datasets · observed ${dateText(snapshot.captured_at)}`;$('empty').hidden=visible.length>0;$('export-csv').disabled=!visible.length;}
+function signal(row){
+ const c=resourceCounts(row);
+ if(row.state==='not_found')return 'Catalogue returned Not Found';
+ if(c.unavailable)return c.unavailable+' '+(c.unavailable===1?'URL':'URLs')+' not found';
+ if(threshold()&&ageDays(row.metadata_modified,snapshot.captured_at)>threshold())return 'Metadata exceeds your age threshold';
+ const uncertain=(c.blocked||0)+(c.inconclusive||0);
+ if(uncertain)return uncertain+(uncertain===1?' check':' checks')+' inconclusive';
+ if(!c.reachable)return 'No URLs checked';
+ return c.reachable+(c.reachable===1?' checked URL reachable':' checked URLs reachable');
+}
+function renderTrend(){
+ const chart=$('trend');
+ chart.replaceChildren();
+ const count=5;
+ const start=Math.max(0,Math.min(currentIndex-2,manifest.captures.length-count));
+ for(const [i,capture] of manifest.captures.entries()){
+   if(i<start||i>=start+count)continue;
+   const {reached,checked}=linkTotals(historyIndex,capture.id);
+   const b=node('button');
+   b.type='button';
+   b.dataset.capture=i;
+   b.setAttribute('aria-pressed',String(i===currentIndex));
+   b.setAttribute('aria-label',dateText(capture.captured_at)+' · '+reached+' of '+checked+' checked URLs reached');
+   b.title=b.getAttribute('aria-label');
+   const date=new Date(capture.captured_at).toLocaleDateString('en-CA',{month:'short',day:'numeric',timeZone:'UTC'});
+   const stamp=node('span',date,'when');
+   stamp.append(node('small',capture.captured_at.slice(11,16)));
+   const track=node('span',undefined,'track');
+   if(checked){
+     const fill=node('span');
+     fill.style.width=100*reached/checked+'%';
+     track.append(fill);
+   }
+   append(b,stamp,track,node('strong',checked?reached+' / '+checked:'—'));
+   b.onclick=async()=>{
+     if(i===currentIndex&&$('capture').value===String(i))return;
+     $('capture').value=String(i);
+     await chooseCapture(i);
+     if(document.activeElement===document.body||document.activeElement===b){
+       chart.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+     }
+   };
+   chart.append(b);
+ }
+ $('chart-note').textContent='Select a capture (UTC) · Links reached / links checked';
+}
+function renderList(){
+ const q=$('search').value.trim();
+ $('active-query').hidden=!q;
+ $('clear-query').textContent='Clear search “'+q+'” ×';
+ visible=filterRows(snapshot.datasets,{query:q,theme:$('theme').value,state:$('state').value,asOf:snapshot.captured_at,threshold:threshold()});
+ if(!visible.some(r=>r.id===selectedId))selectedId=visible[0]?.id;
+ const list=$('dataset-list');
+ list.replaceChildren();
+ for(const row of visible){
+   const b=node('button',undefined,'dataset-button');
+   b.type='button';b.setAttribute('aria-pressed',String(row.id===selectedId));
+   b.setAttribute('aria-controls','detail');
+   const counts=resourceCounts(row);
+   const color=needsReview(row,snapshot.captured_at,threshold())?' warning':(counts.blocked||counts.inconclusive?' caution':'');
+   append(b,node('span',row.label,'name'),node('span',row.theme+' · '+frequency(row.frequency),'meta'),node('span',signal(row),'signal'+color));
+   b.addEventListener('click',()=>{
+     selectedId=row.id;showAll=false;
+     for(const button of list.children)button.setAttribute('aria-pressed',String(button===b));
+     renderDetail();
+     const panel=$('detail');
+     if(matchMedia('(max-width:780px)').matches)panel.focus({preventScroll:true});
+     if(panel.getBoundingClientRect().top<0||panel.getBoundingClientRect().top>innerHeight*.55)panel.scrollIntoView({block:'start'});
+   });
+   list.append(b);
+ }
+ $('status').textContent=visible.length+' of '+snapshot.datasets.length+' datasets · observed '+dateText(snapshot.captured_at);
+ $('empty').hidden=visible.length>0;
+ $('export-csv').disabled=!visible.length;
+}
+function refreshFilters(){
+ if(!snapshot)return;
+ showAll=false;
+ renderList();renderDetail();
+}
+$('reset').onclick=()=>{
+ for(const id of ['search','theme','state'])$(id).value='';
+ $('threshold').value='0';refreshFilters();
+};
+$('clear-query').onclick=()=>{
+ $('search').value='';refreshFilters();$('theme').focus({preventScroll:true});
+};
+$('find').onsubmit=e=>{
+ e.preventDefault();
+ $('watchlist').focus({preventScroll:true});$('watchlist').scrollIntoView();
+};
 function pair(label,value){return append(node('div'),node('dt',label),node('dd',value));}
 async function renderDetail(){const version=++renderVersion;const row=snapshot.datasets.find(r=>r.id===selectedId),detail=$('detail');detail.replaceChildren();if(!row){detail.append(node('p','Choose a different filter to inspect a dataset.'));return;}
+ const back=node('a','↑ Back to watchlist','return');
+ back.href='#watchlist';detail.append(back);
  append(detail,node('p',row.theme.toUpperCase(),'eyebrow'),node('h3',row.title||row.label),node('p',row.publisher||'Publisher not supplied','publisher'),node('p',row.id,'record-id'));
  const info=historyIndex[row.id];
  if(info){
@@ -23,7 +114,7 @@ async function renderDetail(){const version=++renderVersion;const row=snapshot.d
  const permalink=node('a','Link to this check');
  permalink.href='?dataset='+encodeURIComponent(row.id)+'&capture='+manifest.captures[currentIndex].id+'#detail';
  detail.append(permalink);
- const actions=node('div',undefined,'actions');append(actions,link('Official record ↗',row.source_url),rawLink('Raw metadata ↗',row.raw_file));const evidence=node('button','Save evidence note ↓');evidence.id='save-evidence';evidence.type='button';evidence.disabled=true;actions.append(evidence);detail.append(actions);
+ const actions=node('div',undefined,'actions');append(actions,link('Official record',row.source_url),rawLink('Raw metadata',row.raw_file));const evidence=node('button','Save evidence note');evidence.id='save-evidence';evidence.type='button';evidence.disabled=true;actions.append(evidence);detail.append(actions);
  detail.append(node('p',signal(row)+'. '+(row.state==='present'?'Source metadata and resource responses are assessed separately.':'Only a successful CKAN Not Found response produces this flag.'),'lead-status'));
  const age=ageDays(row.metadata_modified,snapshot.captured_at),grid=node('dl',undefined,'record-grid');append(grid,pair('Portal metadata modified',dateText(row.metadata_modified)),pair('Publisher modification date',dateText(row.dataset_modified)),pair('Declared frequency',frequency(row.frequency)),pair('Metadata age at capture',age===null?'Not available':`${age.toLocaleString()} days${threshold()?` · your threshold: ${threshold()} days`: ' · no threshold set'}`));detail.append(grid);
  detail.append(node('h4','Resource observations'));const counts=resourceCounts(row),checked=(row.resources||[]).filter(r=>r.check?.status!=='not_checked');detail.append(node('p',`${checked.length} of ${row.resources.length} resource URLs checked. No file contents downloaded or validated.`,'publisher'));
@@ -39,6 +130,7 @@ function showBoard(){
  const panel=$('overview');
  panel.replaceChildren();
  if(!snapshot || !Object.keys(historyIndex).length)return;
+ renderTrend();
  const observations=snapshot.datasets.map(row=>{
    const info=historyIndex[row.id];
    const item=info?.entries.find(e=>e.id===manifest.captures[currentIndex].id);
@@ -48,7 +140,7 @@ function showBoard(){
  const changed=x=>x.item.events.length>0;
  const count=fn=>observations.filter(fn).length;
  append(panel,node('h2','Which downloads need a look?'),
-   node('p',count(flagged)+' datasets with a missing or uncertain response · '+count(changed)+' with changes since the preceding check. Select a row to inspect its files.'),
+   node('p',count(flagged)+' datasets with a missing or uncertain response · '+count(changed)+' with changes since the preceding check. Selecting a row clears the watchlist search, subject and observation filters.'),
    node('p','Bars show the fraction of sampled URLs reached. Dots show up to eight checks, oldest first. A streak describes the dataset’s overall result. Sampled files can change. Green means all sampled links responded, amber means uncertain, red means missing and grey means untested.','publisher'));
  const choices=node('div',undefined,'scope-buttons');
  const groupButtons=[];
@@ -63,6 +155,9 @@ function showBoard(){
    groupButtons.push(b);choices.append(b);
  }
  panel.append(choices);
+ const cols=node('div',undefined,'columns');
+ for(const text of ['Dataset','Reached / sampled','Recent checks','Change since last check'])cols.append(node('span',text));
+ panel.append(cols);
  observations.sort((a,b)=>Number(flagged(b))-Number(flagged(a))||Number(changed(b))-Number(changed(a)));
  for(const {row,info,item} of observations){
    const button=node('button',undefined,'overview-row');
@@ -95,8 +190,8 @@ function showBoard(){
  }
 }
 
-async function chooseCapture(index){const ticket=++captureRequest;$('status').textContent='Loading selected capture…';try{const data=await load(index);if(ticket!==captureRequest)return;currentIndex=index;snapshot=data;const total=snapshot.datasets.reduce((a,r)=>{for(const [s,n]of Object.entries(resourceCounts(r)))a[s]=(a[s]||0)+n;return a;},{});$('metric-records').textContent=snapshot.datasets.length;$('metric-checked').textContent=Object.entries(total).filter(([s])=>s!=='not_checked').reduce((n,[,v])=>n+v,0);$('metric-unavailable').textContent=total.unavailable||0;$('metric-history').textContent=manifest.captures.length;$('capture-date').textContent=dateText(snapshot.captured_at);$('baseline-note').textContent=manifest.captures.length===1?'Baseline established. This first capture preserves what was observed; changes will appear after the next successful weekly collection.':`Comparisons use consecutive retained captures. ${manifest.captures.length} observations are available; a missing file response is not proof of permanent deletion.`;const old=$('theme').value;$('theme').replaceChildren(new Option('All subjects',''));[...new Set(snapshot.datasets.map(r=>r.theme))].sort().forEach(t=>$('theme').append(new Option(t,t)));$('theme').value=old;showAll=false;showBoard();renderList();renderDetail();}catch(error){if(ticket!==captureRequest)return;$('capture').value=String(currentIndex);$('status').textContent=`Unable to load data: ${error.message}. Try reloading or open the source repository.`;}}
-for(const id of ['search','theme','state','threshold'])$(id).addEventListener(id==='search'?'input':'change',()=>{if(snapshot){renderList();renderDetail();}});
+async function chooseCapture(index){const ticket=++captureRequest;$('status').textContent='Loading selected capture…';try{const data=await load(index);if(ticket!==captureRequest)return;currentIndex=index;snapshot=data;const total=snapshot.datasets.reduce((a,r)=>{for(const [s,n]of Object.entries(resourceCounts(r)))a[s]=(a[s]||0)+n;return a;},{});$('metric-records').textContent=snapshot.datasets.length;$('metric-checked').textContent=Object.entries(total).filter(([s])=>s!=='not_checked').reduce((n,[,v])=>n+v,0);$('metric-unavailable').textContent=total.unavailable||0;$('metric-history').textContent=manifest.captures.length;$('capture-date').textContent=dateText(snapshot.captured_at);$('baseline-note').textContent=manifest.captures.length===1?'Baseline established. This first capture preserves what was observed; changes will appear after the next successful weekly collection.':`Comparisons use consecutive retained captures. ${manifest.captures.length} observations are available. A missing file response is not proof of permanent deletion.`;const old=$('theme').value;$('theme').replaceChildren(new Option('All subjects',''));[...new Set(snapshot.datasets.map(r=>r.theme))].sort().forEach(t=>$('theme').append(new Option(t,t)));$('theme').value=old;showAll=false;showBoard();renderList();renderDetail();}catch(error){if(ticket!==captureRequest)return;$('capture').value=String(currentIndex);$('status').textContent=`Unable to load data: ${error.message}. Try reloading or open the source repository.`;}}
+for(const id of ['search','theme','state','threshold'])$(id).addEventListener(id==='search'?'input':'change',refreshFilters);
 $('capture').addEventListener('change',()=>chooseCapture(Number($('capture').value)));
 $('export-csv').addEventListener('click',()=>download(evidenceCsv(visible,snapshot.captured_at,threshold()),`govdatagaps-${snapshot.captured_at.slice(0,10)}.csv`,'text/csv;charset=utf-8'));
 try{const response=await fetch('./data/manifest.json');if(!response.ok)throw Error(`Manifest request failed (${response.status})`);manifest=await response.json();if(!manifest.captures?.length)throw Error('No validated captures available');manifest.captures.forEach((c,i)=>$('capture').append(new Option(dateText(c.captured_at),String(i))));const query=new URLSearchParams(location.search);
@@ -109,4 +204,5 @@ try{
  const r=await fetch('./data/history.json');
  if(!r.ok)throw Error('Missing index');
  historyIndex=await r.json();showBoard();if(snapshot)renderDetail();if(location.hash==='#detail')$('detail').scrollIntoView();
-}catch{$('overview').textContent='The comparison overview could not load. Individual checks are available below.'}}catch(error){$('status').textContent=`Data could not be loaded: ${error.message}. Open the source repository for retained files.`;$('baseline-note').textContent='Saved data is unavailable in this view.';$('capture-date').textContent='Capture unavailable';}
+ else if(['#overview','#watchlist','#method'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView();
+}catch{$('overview').textContent='The comparison overview could not load. Individual checks are available in the watchlist.';$('chart-note').textContent='Download history is unavailable.'}}catch(error){$('status').textContent=`Data could not be loaded: ${error.message}. Open the source repository for retained files.`;$('baseline-note').textContent='Saved data is unavailable in this view.';$('capture-date').textContent='Capture unavailable';}

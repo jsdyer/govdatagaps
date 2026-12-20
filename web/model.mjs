@@ -33,3 +33,17 @@ export function safeUrl(value){try{const u=new URL(value);return ['https:','http
 export function csvCell(v){const text=String(v??'');return '"'+(/^[=+@\-\t\r]/.test(text)?"'"+text:text).replaceAll('"','""')+'"';}
 export function evidenceCsv(rows,capturedAt,threshold=0){const fields=['capture_utc','dataset_id','title','publisher','catalogue_state','metadata_modified','declared_frequency','source_url','resource_id','resource_url','check_state','http_status','checked_at','analyst_metadata_age_threshold_days'];const values=rows.flatMap(r=>(r.resources.length?r.resources:[{}]).map(x=>[capturedAt,r.id,r.title||r.label,r.publisher,r.state,r.metadata_modified,r.frequency,r.source_url,x.id,x.url,x.check?.status||'not_checked',x.check?.http_status,x.check?.checked_at,threshold||'not set']));return [fields,...values].map(row=>row.map(csvCell).join(',')).join('\r\n');}
 export function reportText(row,snapshot,history,threshold=0){const c=resourceCounts(row);return `Government Data Gap Detector — observation record\n\nDataset: ${row.title||row.label}\nPublisher: ${row.publisher||'Not supplied'}\nRecord ID: ${row.id}\nCatalogue: ${row.source_url}\nObserved: ${snapshot.captured_at}\nCatalogue response: ${row.state}\nPortal metadata modified: ${row.metadata_modified||'Not supplied'}\nPublisher modification date: ${row.dataset_modified||'Not supplied'}\nDeclared frequency: ${frequency(row.frequency)}\nAnalyst metadata-age review threshold: ${threshold?threshold+' days (not a publisher deadline)':'not set'}\nSource SHA-256: ${row.source_sha256}\n\nResource observations\n${row.resources.map(r=>`${r.name||r.id}\n${r.url}\n${STATUS[r.check?.status||'not_checked']}${r.check?.http_status?' — HTTP '+r.check.http_status:''}${r.check?.checked_at?' at '+r.check.checked_at:''}`).join('\n\n')}\n\nChanges against previous capture\n${history.length?history.map(e=>e.text).join('\n'):'No compared fields changed.'}\n\nInterpretation\nThis is a curated sample, not a whole-of-government audit. A reachable URL does not establish that its file is current or usable. Blocking or network errors are inconclusive. Metadata dates are not publication guarantees. These observations can support a request for update schedules, resource-maintenance records or explanations; they do not establish noncompliance.\n`}
+
+// Count URLs in one retained sample. Partial responses still contribute the
+// links reached, and untested records (0/0) contribute no observations.
+export function linkTotals(index,id){
+ let reached=0,checked=0;
+ for(const info of Object.values(index)){
+   const entry=info.entries.find(e=>e.id===id);
+   if(!entry)continue;
+   const [n,total]=entry.ratio.split('/').map(Number);
+   reached+=n;
+   checked+=total;
+ }
+ return {reached,checked};
+}

@@ -32,6 +32,18 @@ def main():
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.locator(".dataset-button").first.wait_for()
                 assert page.locator(".dataset-button").count() >= 8
+                page.locator('#trend button[data-capture="1"]').click()
+                page.locator('#trend button[data-capture="1"][aria-pressed=true]').wait_for()
+                assert page.locator('#capture').input_value() == '1'
+                page.locator('#trend button[data-capture="0"]').click()
+                page.locator('#trend button[data-capture="0"][aria-pressed=true]').wait_for()
+                assert page.locator('#capture').input_value() == '0'
+                page.locator('#search').fill('no_match_4028')
+                page.locator('#search').press('Enter')
+                assert page.locator('#empty').is_visible()
+                page.locator('#reset').click()
+                assert page.locator('#search').input_value() == ''
+                assert page.locator('#export-csv').is_enabled()
                 page.locator('.scope-buttons button').last.click()
                 assert page.locator('.overview-row:visible').filter(has_text='Air border waits').count()==1
                 assert page.locator('.overview-row:visible').filter(has_text='Canadian sanctions').count()==0
@@ -66,6 +78,11 @@ def main():
                 page.set_viewport_size({"width": 320, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                page.locator('.dataset-button').nth(1).click()
+                assert page.locator('#detail').evaluate('e => e===document.activeElement')
+                with page.expect_download() as note:
+                    page.locator('#save-evidence').click()
+                assert note.value.suggested_filename.endswith('.txt')
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, filters, evidence detail, CSV download and mobile layout")
