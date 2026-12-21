@@ -2,6 +2,12 @@
   "schema_version": 1,
   "captures": [
     {
+      "id": "20261221T092943Z",
+      "captured_at": "2026-12-21T09:29:43Z",
+      "file": "./data/snapshots/20261221T092943Z/snapshot.json",
+      "dataset_count": 11
+    },
+    {
       "id": "20261215T033326Z",
       "captured_at": "2026-12-15T03:33:26Z",
       "file": "./data/snapshots/20261215T033326Z/snapshot.json",
@@ -56,6 +62,6 @@
       "dataset_count": 8
     }
   ],
-  "captured_at": "2026-12-15T03:33:26Z",
+  "captured_at": "2026-12-21T09:29:43Z",
   "dataset_count": 11
 }
